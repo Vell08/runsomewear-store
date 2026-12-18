@@ -1,0 +1,212 @@
+{
+  "brand": {
+    "name": "RUNsomeWEAR",
+    "note": "Fictional brand for a portfolio demo",
+    "palette": {
+      "warm_bone": "#F2F1EC",
+      "obsidian": "#1C1B19",
+      "ash_taupe": "#A09D91",
+      "deep_olive": "#495444",
+      "electric_lime": "#CCFF00"
+    }
+  },
+  "products": [
+    {
+      "id": "payload-tee",
+      "name": "Payload Tee",
+      "category": "Kaos lari",
+      "price_idr": 149000,
+      "material": "Poliester daur ulang 160 gsm dengan finishing matte anti-bau",
+      "care": "Mesin cuci dingin, jangan pakai pemutih. Jemur di tempat teduh.",
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/payload-tee-obsidian.webp",
+          "stock": { "S": 18, "M": 22, "L": 15, "XL": 9, "XXL": 6 }
+        },
+        {
+          "name": "bone",
+          "hex": "#F2F1EC",
+          "image": "products/payload-tee-bone.webp",
+          "stock": { "S": 14, "M": 19, "L": 12, "XL": 0, "XXL": 4 }
+        }
+      ]
+    },
+    {
+      "id": "decrypt-shorts",
+      "name": "Decrypt Shorts",
+      "category": "Celana pendek lari",
+      "price_idr": 179000,
+      "material": "Nylon ripstop ringan dengan liner dalam dan 3 saku",
+      "care": "Cuci tangan atau mesin cuci mode gentle. Jangan dijemur di bawah terik matahari langsung.",
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/decrypt-shorts-obsidian.webp",
+          "stock": { "S": 12, "M": 16, "L": 11, "XL": 8, "XXL": 3 }
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/decrypt-shorts-olive.webp",
+          "stock": { "S": 10, "M": 13, "L": 9, "XL": 5, "XXL": 0 }
+        }
+      ]
+    },
+    {
+      "id": "firewall-jacket",
+      "name": "Firewall Jacket",
+      "category": "Windbreaker",
+      "price_idr": 349000,
+      "material": "Ripstop 3 lapis dengan membran waterproof 10K/10K dan lapisan tapak kuda",
+      "care": "Lap kerah dan manset sebelum dicuci. Cuci mesin mode gentle, jangan pakai pelembut.",
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/firewall-jacket-obsidian.webp",
+          "stock": { "S": 7, "M": 10, "L": 8, "XL": 6, "XXL": 2 }
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/firewall-jacket-olive.webp",
+          "stock": { "S": 5, "M": 0, "L": 6, "XL": 4, "XXL": 1 }
+        }
+      ]
+    },
+    {
+      "id": "rootkit-hoodie",
+      "name": "Rootkit Hoodie",
+      "category": "Hoodie",
+      "price_idr": 299000,
+      "material": "Fleece cotton combed 320 gsm dengan lining hangat di tudung",
+      "care": "Balik sebelum dicuci. Cuci dingin, tumble dry rendah atau jemur di tempat teduh.",
+      "sizes": ["S", "M", "L", "XL", "XXL"],
+      "colors": [
+        {
+          "name": "taupe",
+          "hex": "#A09D91",
+          "image": "products/rootkit-hoodie-taupe.webp",
+          "stock": { "S": 9, "M": 13, "L": 10, "XL": 7, "XXL": 4 }
+        },
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/rootkit-hoodie-obsidian.webp",
+          "stock": { "S": 6, "M": 11, "L": 0, "XL": 8, "XXL": 3 }
+        }
+      ]
+    },
+    {
+      "id": "patch-cap",
+      "name": "Patch Cap",
+      "category": "Topi",
+      "price_idr": 99000,
+      "material": "Kanvas 100% cotton dengan brim berlapis dan strap adjustable",
+      "care": "Cuci tangan, keringkan di tempat teduh. Jangan dilipat brimnya.",
+      "sizes": ["One size"],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/patch-cap-obsidian.webp",
+          "stock": { "One size": 25 }
+        },
+        {
+          "name": "taupe",
+          "hex": "#A09D91",
+          "image": "products/patch-cap-taupe.webp",
+          "stock": { "One size": 18 }
+        }
+      ]
+    },
+    {
+      "id": "ping-socks",
+      "name": "Ping Socks",
+      "category": "Kaus kaki",
+      "price_idr": 49000,
+      "material": "Kaus kaki lari kompresi dari poliamida dan elastane, bantalan tumit dan jari",
+      "care": "Mesin cuci dingin di dalam laundry bag. Jangan pakai pemutih.",
+      "sizes": ["39-42", "43-46"],
+      "colors": [
+        {
+          "name": "bone",
+          "hex": "#F2F1EC",
+          "image": "products/ping-socks-bone.webp",
+          "stock": { "39-42": 20, "43-46": 15 }
+        },
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/ping-socks-obsidian.webp",
+          "stock": { "39-42": 17, "43-46": 0 }
+        }
+      ]
+    },
+    {
+      "id": "cache-bag",
+      "name": "Cache Bag",
+      "category": "Tas sepatu",
+      "price_idr": 119000,
+      "material": "Nylon water-resistant dengan kompartemen ventilasi dan pegangan ganda",
+      "care": "Lap bersih dengan kain lembab. Jangan dicuci mesin.",
+      "sizes": ["One size"],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/cache-bag-obsidian.webp",
+          "stock": { "One size": 14 }
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/cache-bag-olive.webp",
+          "stock": { "One size": 0 }
+        }
+      ]
+    }
+  ],
+  "size_guide": {
+    "body_ranges": [
+      { "size": "S", "height_cm": "155-165", "weight_kg": "45-58" },
+      { "size": "M", "height_cm": "163-172", "weight_kg": "55-68" },
+      { "size": "L", "height_cm": "170-180", "weight_kg": "64-78" },
+      { "size": "XL", "height_cm": "178-188", "weight_kg": "74-88" },
+      { "size": "XXL", "height_cm": "185-195", "weight_kg": "84-100" }
+    ],
+    "fit_rule": "Pas (fitted) = satu ukuran lebih kecil dari size dasar. Regular = size dasar. Longgar (relaxed) = satu ukuran lebih besar dari size dasar.",
+    "charts": {
+      "apparel": [
+        { "size": "S", "dada_cm": "96", "panjang_cm": "66", "bahu_cm": "43" },
+        { "size": "M", "dada_cm": "102", "panjang_cm": "69", "bahu_cm": "45" },
+        { "size": "L", "dada_cm": "108", "panjang_cm": "72", "bahu_cm": "47" },
+        { "size": "XL", "dada_cm": "114", "panjang_cm": "75", "bahu_cm": "49" },
+        { "size": "XXL", "dada_cm": "120", "panjang_cm": "78", "bahu_cm": "51" }
+      ],
+      "kaos_lari": [
+        { "size": "S", "dada_cm": "94", "panjang_cm": "64", "bahu_cm": "42" },
+        { "size": "M", "dada_cm": "100", "panjang_cm": "67", "bahu_cm": "44" },
+        { "size": "L", "dada_cm": "106", "panjang_cm": "70", "bahu_cm": "46" },
+        { "size": "XL", "dada_cm": "112", "panjang_cm": "73", "bahu_cm": "48" },
+        { "size": "XXL", "dada_cm": "118", "panjang_cm": "76", "bahu_cm": "50" }
+      ],
+      "celana_pendek": [
+        { "size": "S", "pinggang_cm": "70", "paha_cm": "52", "panjang_cm": "38" },
+        { "size": "M", "pinggang_cm": "76", "paha_cm": "55", "panjang_cm": "39" },
+        { "size": "L", "pinggang_cm": "82", "paha_cm": "58", "panjang_cm": "40" },
+        { "size": "XL", "pinggang_cm": "88", "paha_cm": "61", "panjang_cm": "41" },
+        { "size": "XXL", "pinggang_cm": "94", "paha_cm": "64", "panjang_cm": "42" }
+      ],
+      "aksesori": [
+        { "size": "One size", "keterangan": "Topi: lingkar kepala 54-62 cm. Tas sepatu: muat sepatu UK 6-12 / EUR 39-46." }
+      ]
+    }
+  }
+}
