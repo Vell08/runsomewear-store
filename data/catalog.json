@@ -267,7 +267,7 @@
     }
   ],
   "size_guide": {
-    "note": "Fictional demo data. Unisex sizing; measurements in cm (garment flat-lay chest x2, body length from shoulder).",
+    "note": "Data fiktif untuk demo. Ukuran unisex; semua ukuran dalam cm (lingkar dada = lebar dada garmen saat dibentangkan x2, panjang badan diukur dari bahu).",
     "body_ranges": {
       "S": {
         "height_cm": [
@@ -320,7 +320,7 @@
         ]
       }
     },
-    "fit_rule": "Pick the larger of the height-based and weight-based size; 'relaxed' preference = one size up, 'fitted' = one size down (stay within S-XXL).",
+    "fit_rule": "Pilih ukuran yang lebih besar antara ukuran berdasarkan tinggi dan berdasarkan berat; suka longgar ('relaxed') = naik satu ukuran, suka pas badan ('fitted') = turun satu ukuran (tetap dalam rentang S–XXL).",
     "charts": {
       "payload-tee": {
         "fit": "regular",

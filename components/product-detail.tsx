@@ -216,6 +216,20 @@ function SizeGuide({
 
   const chart = guide.charts[product.id];
   const sizes = product.sizes;
+  const METRIC_LABELS: Record<string, string> = {
+    chest_cm: "Lingkar dada (cm)",
+    length_cm: "Panjang badan (cm)",
+    waist_cm: "Lingkar pinggang (cm)",
+    inseam_cm: "Panjang inseam (cm)",
+    eu_shoe: "Ukuran sepatu (EU)",
+  };
+  const FIT_LABELS: Record<string, string> = {
+    relaxed: "longgar",
+    regular: "reguler",
+    fitted: "pas",
+  };
+  const metricLabel = (k: string) =>
+    METRIC_LABELS[k] ?? k.replace(/_cm$/, " (cm)").replace(/_/g, " ");
   // Metric columns = chart keys whose value is a per-size map; scalars render as notes.
   const metricCols = chart
     ? Object.entries(chart).filter(
@@ -227,7 +241,10 @@ function SizeGuide({
         ([k, v]) => k !== "fit" && (v === null || typeof v !== "object"),
       )
     : [];
-  const fitNote = chart && typeof chart.fit === "string" ? `Fit: ${chart.fit}` : null;
+  const fitNote =
+    chart && typeof chart.fit === "string"
+      ? `Potongan: ${FIT_LABELS[chart.fit] ?? chart.fit}`
+      : null;
 
   return (
     <div
@@ -292,8 +309,8 @@ function SizeGuide({
                   <tr className="border-b border-taupe/40 text-left text-xs text-obsidian/75">
                     <th className="py-1.5 pr-3">Size</th>
                     {metricCols.map(([k]) => (
-                      <th key={k} className="py-1.5 pr-3 capitalize">
-                        {k.replace(/_cm$/, " (cm)").replace(/_/g, " ")}
+                      <th key={k} className="py-1.5 pr-3">
+                        {metricLabel(k)}
                       </th>
                     ))}
                   </tr>
@@ -323,7 +340,7 @@ function SizeGuide({
         {fitNote && <p className="mt-2 text-xs text-obsidian/75">{fitNote}</p>}
         {notes.map(([k, v]) => (
           <p key={k} className="mt-1 text-xs text-obsidian/75">
-            {k.replace(/_/g, " ")}: {String(v)}
+            {metricLabel(k)}: {String(v)}
           </p>
         ))}
         {!chart && (

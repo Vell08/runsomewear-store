@@ -63,8 +63,10 @@ export function recommendSize(input: {
   const baseIdx = Math.max(heightIdx, weightIdx);
 
   const fitShift = input.fit === "fitted" ? -1 : input.fit === "relaxed" ? 1 : 0;
-  const sizeIdx = clampIndex(baseIdx + fitShift, APPAREL_SIZES.length - 1);
+  const desiredIdx = baseIdx + fitShift;
+  const sizeIdx = clampIndex(desiredIdx, APPAREL_SIZES.length - 1);
   const size = APPAREL_SIZES[sizeIdx];
+  const hitEdge = desiredIdx !== sizeIdx;
   if (!product.sizes.includes(size)) {
     // product lacks this size; pick nearest available
     const fallback = product.sizes
@@ -82,8 +84,11 @@ export function recommendSize(input: {
   }
 
   const baseSize = APPAREL_SIZES[baseIdx];
-  const reason =
-    input.fit === "relaxed"
+  const reason = hitEdge
+    ? input.fit === "fitted"
+      ? `${baseSize} sudah ukuran terkecil, jadi tetap ${size}.`
+      : `${baseSize} sudah ukuran terbesar, jadi tetap ${size}.`
+    : input.fit === "relaxed"
       ? `Tinggi ${input.heightCm} cm dan berat ${input.weightKg} kg masuk size dasar ${baseSize}; karena kamu suka longgar, naik satu ke ${size}.`
       : input.fit === "fitted"
         ? `Tinggi ${input.heightCm} cm dan berat ${input.weightKg} kg masuk size dasar ${baseSize}; karena kamu suka pas, turun satu ke ${size}.`
