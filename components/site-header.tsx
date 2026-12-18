@@ -7,10 +7,10 @@ const NAV = [
 
 export default function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-taupe/30 bg-bone/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-taupe/20 bg-obsidian">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="text-lg font-extrabold tracking-tight">
-          RUNsome<span className="text-olive">WEAR</span>
+        <Link href="/" className="text-lg font-extrabold tracking-tight text-bone">
+          RUNsome<span className="text-lime">WEAR</span>
         </Link>
         <nav aria-label="Navigasi utama">
           <ul className="flex items-center gap-5 text-sm font-medium">
@@ -18,7 +18,7 @@ export default function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="rounded px-1 py-1 hover:text-olive focus-visible:outline-lime"
+                  className="rounded px-1 py-1 text-bone/80 transition-colors hover:text-lime focus-visible:outline-lime"
                 >
                   {item.label}
                 </Link>
@@ -27,7 +27,7 @@ export default function SiteHeader() {
             <li>
               <Link
                 href="/shop"
-                className="rounded bg-obsidian px-3 py-1.5 text-bone transition-colors hover:bg-olive focus-visible:outline-lime"
+                className="rounded bg-lime px-3 py-1.5 font-bold text-obsidian transition-colors hover:bg-bone focus-visible:outline-lime"
               >
                 Belanja
               </Link>

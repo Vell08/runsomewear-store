@@ -16,53 +16,55 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
-        <div>
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-olive">
-            Streetwear · Lari
-          </p>
-          <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
-            Lari dulu.
-            <br />
-            Style belakangan.
-            <br />
-            <span className="text-olive">Sebenarnya bareng.</span>
-          </h1>
-          <p className="mt-5 max-w-md text-base text-obsidian/70">
-            RUNsomeWEAR merancang pakaian untuk orang yang lari konsisten — ringan untuk
-            training, cukup bold untuk harimu di luar lintasan.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/shop"
-              className="rounded-lg bg-obsidian px-6 py-3 text-sm font-bold text-bone transition-colors hover:bg-olive focus-visible:outline-lime"
-            >
-              Lihat koleksi
-            </Link>
-            <Link
-              href={`/product/${featured.id}`}
-              className="rounded-lg border-2 border-obsidian px-6 py-3 text-sm font-bold transition-colors hover:bg-obsidian hover:text-bone focus-visible:outline-lime"
-            >
-              Featured: {featured.name}
-            </Link>
+      <section className="bg-obsidian text-bone">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-taupe">
+              Streetwear · Lari
+            </p>
+            <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
+              Lock the <span className="text-lime">Pace.</span>
+              <br />
+              Own the <span className="text-lime">Space.</span>
+              <br />
+              Set the <span className="text-lime">Race.</span>
+            </h1>
+            <p className="mt-5 max-w-md text-base text-bone/80">
+              RUNsomeWEAR merancang pakaian untuk orang yang lari konsisten — ringan untuk
+              training, cukup bold untuk harimu di luar lintasan.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/shop"
+                className="rounded-lg bg-lime px-6 py-3 text-sm font-bold text-obsidian transition-colors hover:bg-bone focus-visible:outline-lime"
+              >
+                Lihat koleksi
+              </Link>
+              <Link
+                href={`/product/${featured.id}`}
+                className="rounded-lg border-2 border-bone px-6 py-3 text-sm font-bold text-bone transition-colors hover:bg-bone hover:text-obsidian focus-visible:outline-lime"
+              >
+                Featured: {featured.name}
+              </Link>
+            </div>
           </div>
+          <Link
+            href={`/product/${featured.id}`}
+            className="group relative block aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl bg-bone p-6"
+          >
+            <Image
+              src={`/${featuredColor.image}`}
+              alt={`${featured.name} warna ${featuredColor.name}`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-contain transition-transform duration-500 group-hover:scale-105"
+            />
+            <span className="absolute bottom-4 left-4 rounded-full bg-lime px-3 py-1 text-xs font-bold text-obsidian">
+              {featured.name} · {formatIDR(featured.price_idr)}
+            </span>
+          </Link>
         </div>
-        <Link
-          href={`/product/${featured.id}`}
-          className="group relative block aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl bg-taupe/20 p-6"
-        >
-          <Image
-            src={`/${featuredColor.image}`}
-            alt={`${featured.name} warna ${featuredColor.name}`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-contain transition-transform duration-500 group-hover:scale-105"
-          />
-          <span className="absolute bottom-4 left-4 rounded-full bg-lime px-3 py-1 text-xs font-bold text-obsidian">
-            {featured.name} · {formatIDR(featured.price_idr)}
-          </span>
-        </Link>
       </section>
 
       {/* Category strip */}
