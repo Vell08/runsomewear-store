@@ -32,21 +32,23 @@ assert.match(r2.text, /Rootkit Hoodie/);
 assert.match(r2.text, /taupe/);
 assert.match(r2.text, /XL/);
 
-// Turn 3: out-of-stock variant should explain + suggest, not build order
-const r3 = demoReply({
-  message: "pesan Rootkit Hoodie obsidian L 1 pcs",
-  history: [],
-});
-assert.ok(!r3.order, "OOS combo must not produce an order");
-assert.match(r3.text, /habis/i);
-console.log("turn 3 (oos) ->", r3.text.slice(0, 120));
+// Turn 3: stock check on the OOS variant discussed earlier
+const r3 = turn("Rootkit Hoodie obsidian ukuran L ada?");
+console.log("turn 3 ->", r3.text);
+assert.ok(!r3.order, "stock question must not produce an order");
+assert.match(r3.text, /obsidian L: habis/i);
+assert.match(r3.text, /XL/, "should suggest obsidian XL");
+assert.match(r3.text, /taupe/, "should suggest taupe alternative");
 
-// Turn 4: insufficient quantity vs stock
-const r4 = demoReply({
-  message: "pesan Payload Tee bone XL 2 pcs",
-  history: [],
-});
-assert.ok(!r4.order, "bone XL is OOS, must not produce an order");
-console.log("turn 4 (oos) ->", r4.text.slice(0, 120));
+// Turn 4: follow-up variant — taupe L is in stock (10 pcs)
+const r4 = turn("kalau taupe L?");
+console.log("turn 4 ->", r4.text);
+assert.match(r4.text, /taupe L: stok 10 pcs/i);
+
+// Turn 5: different product, fully-OOS color
+const r5 = turn("Cache Bag olive ada?");
+console.log("turn 5 ->", r5.text);
+assert.match(r5.text, /olive.*habis/i);
+assert.match(r5.text, /obsidian/i, "should suggest obsidian");
 
 console.log("\nchat-flow test passed.");

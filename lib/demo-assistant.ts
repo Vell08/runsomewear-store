@@ -1,4 +1,4 @@
-import { getColor, getProduct, getProducts, searchProducts, stockFor } from "./catalog";
+import { getColor, getProduct, searchProducts, stockFor } from "./catalog";
 import type { Product } from "./catalog";
 import { recommendSize } from "./sizes";
 import { formatIDR } from "./format";
@@ -86,17 +86,6 @@ function collectFacts(products: Product[], sizes: string[] = [], stockValues: nu
   return facts;
 }
 
-function alternativesFor(product: Product): Product[] {
-  const sameCat = getProducts().filter((p) => p.category === product.category && p.id !== product.id);
-  const pool = sameCat.length ? sameCat : getProducts().filter((p) => p.id !== product.id);
-  const scored = [...pool].sort((a, b) => {
-    const sa = a.colors.some((c) => Object.values(c.stock).some((v) => v > 0)) ? 0 : 1;
-    const sb = b.colors.some((c) => Object.values(c.stock).some((v) => v > 0)) ? 0 : 1;
-    return sa - sb;
-  });
-  return scored.slice(0, 2);
-}
-
 function inStockVariants(product: Product, color: string): string {
   const notes: string[] = [];
   const colorObj = getColor(product, color);
@@ -175,6 +164,136 @@ function conversationState(history: ChatMsg[] = []): ConvState {
   return state;
 }
 
+/** Format "S (6), M (11)" style lists with stock counts. */
+function sizeStockList(product: Product, colorName: string): string {
+  const c = getColor(product, colorName);
+  if (!c) return "";
+  return product.sizes
+    .map((s) => `${s} (${c.stock[s] ?? 0})`)
+    .join(", ");
+}
+
+function stockReply(
+  product: Product,
+  colorName: string | undefined,
+  sizeName: string | undefined,
+  events: StoreEventPayload[],
+): DemoResult {
+  // Ignore sizes that don't exist for this product (e.g. state carried over
+  // an apparel size onto a one-size item).
+  if (sizeName && !product.sizes.includes(sizeName)) sizeName = undefined;
+  if (colorName && !getColor(product, colorName)) colorName = undefined;
+  const products = [product];
+  const facts = collectFacts(products);
+
+  // Exact variant check.
+  if (colorName && sizeName && getColor(product, colorName)) {
+    const qty = stockFor(product, colorName, sizeName);
+    if (qty > 0) {
+      return {
+        text: `${product.name} ${colorName} ${sizeName}: stok ${qty} pcs. Mau aku buatkan ringkasan pesanannya?`,
+        products,
+        sizes: facts.sizes,
+        stockValues: facts.stockValues,
+        events,
+      };
+    }
+    events.push({
+      type: "out_of_stock_request",
+      productId: product.id,
+      color: colorName,
+      size: sizeName,
+    });
+    // alternatives: other sizes in same color, same size in other colors
+    const c = getColor(product, colorName)!;
+    const otherSizes = product.sizes
+      .filter((s) => s !== sizeName && (c.stock[s] ?? 0) > 0)
+      .map((s) => `${s} (${c.stock[s]})`)
+      .join(", ");
+    const otherColors = product.colors
+      .filter((col) => col.name !== colorName && (col.stock[sizeName] ?? 0) > 0)
+      .map((col) => `${col.name} (${col.stock[sizeName]})`)
+      .join(", ");
+    const parts: string[] = [];
+    if (otherSizes) parts.push(`warna ${colorName} size lain: ${otherSizes}`);
+    if (otherColors) parts.push(`size ${sizeName} di warna lain: ${otherColors}`);
+    const suffix = parts.length
+      ? ` Yang masih ada — ${parts.join("; ")}. Mau pesan yang tersedia?`
+      : " Sayangnya semua varian sedang habis.";
+    return {
+      text: `${product.name} ${colorName} ${sizeName}: habis.${suffix}`,
+      products,
+      sizes: facts.sizes,
+      stockValues: facts.stockValues,
+      events,
+    };
+  }
+
+  // Color known, size unknown -> per-size breakdown for that color.
+  if (colorName && getColor(product, colorName)) {
+    const breakdown = sizeStockList(product, colorName);
+    const any = product.sizes.some((s) => (getColor(product, colorName)!.stock[s] ?? 0) > 0);
+    if (any) {
+      return {
+        text: `${product.name} warna ${colorName} tersedia. Stok per size — ${breakdown}. Mau pesan?`,
+        products,
+        sizes: facts.sizes,
+        stockValues: facts.stockValues,
+        events,
+      };
+    }
+    events.push({
+      type: "out_of_stock_request",
+      productId: product.id,
+      color: colorName,
+      size: "-",
+    });
+    const otherColors = product.colors
+      .filter((col) => col.name !== colorName)
+      .map((col) => `${col.name}: ${sizeStockList(product, col.name)}`)
+      .join("; ");
+    return {
+      text: `${product.name} warna ${colorName} habis di semua size. Warna lain — ${otherColors}. Mau cek detailnya?`,
+      products,
+      sizes: facts.sizes,
+      stockValues: facts.stockValues,
+      events,
+    };
+  }
+
+  // Size known, color unknown -> per-color breakdown for that size.
+  if (sizeName) {
+    const perColor = product.colors
+      .map((col) => `${col.name} (${col.stock[sizeName] ?? 0})`)
+      .join(", ");
+    const any = product.colors.some((col) => (col.stock[sizeName] ?? 0) > 0);
+    return {
+      text: any
+        ? `${product.name} size ${sizeName} tersedia. Stok per warna — ${perColor}. Mau pesan?`
+        : `${product.name} size ${sizeName} habis di semua warna. Stok per warna — ${perColor}. Coba size lain ya.`,
+      products,
+      sizes: facts.sizes,
+      stockValues: facts.stockValues,
+      events,
+    };
+  }
+
+  // Neither -> overall summary per color.
+  const summary = product.colors
+    .map((col) => {
+      const total = Object.values(col.stock).reduce((a, b) => a + b, 0);
+      return `${col.name} (total ${total})`;
+    })
+    .join(", ");
+  return {
+    text: `${product.name} — stok per warna: ${summary}. Mau cek varian tertentu?`,
+    products,
+    sizes: facts.sizes,
+    stockValues: facts.stockValues,
+    events,
+  };
+}
+
 function stockProblemReply(
   items: OrderItem[],
   events: StoreEventPayload[],
@@ -234,10 +353,14 @@ export function demoReply(input: {
   const msg = input.message.trim();
   const events: StoreEventPayload[] = [];
 
-  const productId = findProductId(msg, input.productId);
+  const state = conversationState(input.history ?? []);
+
+  // Explicit values in the latest message always win; conversation state
+  // only fills fields the message leaves out.
+  const productId = findProductId(msg, input.productId) ?? state.productId;
   const product = productId ? getProduct(productId) : undefined;
-  const color = findColor(msg);
-  const size = findSize(msg);
+  const color = findColor(msg) ?? state.color;
+  const size = findSize(msg) ?? state.size;
   const height = findHeight(msg);
   const weight = findWeight(msg);
   const fit = findFit(msg);
@@ -314,48 +437,10 @@ export function demoReply(input: {
   }
 
   // --- Product stock / availability question ---
-  const asksStock = /stok|tersedia|habis|masih ada|ready|available|sold out/i.test(msg);
+  const asksStock =
+    /\bada\b|stok|tersedia|habis|masih ada|ready|available|sold out/i.test(msg);
   if (product && asksStock) {
-    const checkColor = color ?? product.colors[0].name;
-    const checkSize = size ?? product.sizes[0];
-    const qty = stockFor(product, checkColor, checkSize);
-    {
-      const products = [product];
-      const facts = collectFacts(products);
-      if (qty === 0) {
-        events.push({
-          type: "out_of_stock_request",
-          productId: product.id,
-          color: checkColor,
-          size: checkSize,
-        });
-        const variants = inStockVariants(product, checkColor);
-        const alts = alternativesFor(product);
-        const parts = [
-          variants ? `Varian lain yang masih ada: ${variants}.` : "",
-          alts.length
-            ? `Alternatif produk: ${alts.map((a) => productLine(a)).join("; ")}.`
-            : "",
-        ].filter(Boolean);
-        return {
-          text: `${product.name} warna ${checkColor} size ${checkSize} sedang habis.${parts.length ? " " + parts.join(" ") : " Coba warna atau size lain — aku bisa cekkan."}`,
-          products: [...products, ...alts],
-          sizes: facts.sizes,
-          stockValues: facts.stockValues,
-          events,
-        };
-      }
-      // summarize stock for requested color across sizes
-      const colorObj = getColor(product, checkColor);
-      const breakdown = product.sizes.map((s) => `${s}: ${colorObj?.stock[s] ?? 0}`).join(", ");
-      return {
-        text: `${product.name} warna ${checkColor} masih tersedia. Stok per size — ${breakdown}. Mau pesan?`,
-        products,
-        sizes: facts.sizes,
-        stockValues: facts.stockValues,
-        events,
-      };
-    }
+    return stockReply(product, color, size, events);
   }
 
   // --- Product info question ---
@@ -517,6 +602,16 @@ export function demoReply(input: {
       stockValues: facts.stockValues,
       events,
     };
+  }
+
+  // --- Contextual follow-up: short question about the product in context ->
+  // treat as a stock/availability check on the resolved variant ---
+  if (
+    product &&
+    msg.length <= 80 &&
+    (/[?？]/.test(msg) || /\b(kalau|gimana|berapa|kapan|yg|yang)\b/i.test(msg))
+  ) {
+    return stockReply(product, color, size, events);
   }
 
   // --- Generic product mention (no specific intent) ---
