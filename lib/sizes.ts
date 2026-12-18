@@ -137,7 +137,7 @@ export function buildOrderSummary(items: OrderItem[]): {
     const subtotal = product.price_idr * item.qty;
     total += subtotal;
     lines.push(
-      `- ${product.name} (${item.color}, ${item.size}) x${item.qty} — Rp${product.price_idr.toLocaleString("id-ID")}`,
+      `- ${product.name}, ${item.color}, ${item.size}, ${item.qty} pcs — Rp${product.price_idr.toLocaleString("id-ID")}`,
     );
   }
   if (!lines.length) return null;

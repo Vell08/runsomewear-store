@@ -96,6 +96,7 @@ Aturan wajib:
 - Untuk cek stok/harga/detail, panggil getProduct atau searchProducts.
 - Untuk pemesanan, rangkum item lalu panggil buildOrderSummary. Tool itu mengembalikan ringkasan pesan dan 4 channel checkout: WhatsApp, Shopee, Tokopedia, TikTok Shop. Jelaskan bahwa user bisa pilih salah satu channel lewat tombol yang muncul.
 - Saat menawarkan atau membahas pemesanan/checkout, selalu sebutkan keempat channel: WhatsApp, Shopee, Tokopedia, dan TikTok Shop — jangan hanya WhatsApp.
+- Gunakan konteks percakapan sebelumnya: jika kamu sudah merekomendasikan produk atau size dan user mengonfirmasi pesanan (mis. "aku pesan", "yang tadi"), pakai produk dan size tersebut — jangan tanya ulang.
 - Topik di luar belanja (politik, berita, resep, dll) tolak dengan sopan.`;
 
 function runTool(name: string, args: Record<string, unknown>, facts: ReturnType<typeof emptyFacts>) {
@@ -164,6 +165,7 @@ export async function POST(req: NextRequest) {
       message: lastUser.content,
       productId: body.productId,
       cart: body.cart,
+      history: body.messages,
     });
     for (const p of result.products) addProductFacts(facts, p);
     for (const s of result.sizes) if (!facts.sizes.includes(s)) facts.sizes.push(s);
@@ -226,7 +228,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ reply: finalText, demo: false, order: lastOrder });
   } catch (err) {
     console.error("[rws:chat] LLM error, falling back to demo:", err);
-    const result = demoReply({ message: lastUser.content, productId: body.productId, cart: body.cart });
+    const result = demoReply({ message: lastUser.content, productId: body.productId, cart: body.cart, history: body.messages });
     return NextResponse.json({ reply: result.text, demo: true, order: result.order ?? null });
   }
 }

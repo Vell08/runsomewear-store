@@ -116,10 +116,120 @@ function inStockVariants(product: Product, color: string): string {
 const OFF_TOPIC =
   /politik|pemilu|capres|bola|skor pertandingan|berita hari ini|cuaca besok|resep masakan|film terbaru/i;
 
+type ChatMsg = { role: string; content: string };
+
+type ConvState = {
+  productId?: string;
+  size?: string;
+  color?: string;
+};
+
+const SIZE_TOKEN_RE = /\b(XXL|XL|L|M|S|One size|\d{2}-\d{2})\b/i;
+const REC_SIZE_RE = /size\s+(?:dasar\s*)?(XXL|XL|L|M|S|One size|\d{2}-\d{2})/gi;
+
+function normalizeSizeToken(raw: string): string {
+  if (/^\d{2}-\d{2}$/i.test(raw)) return raw;
+  return raw.toUpperCase() === "ONE SIZE" ? "One size" : raw.toUpperCase();
+}
+
+/** Derive conversational state (last product/size/color) from prior turns. */
+function conversationState(history: ChatMsg[] = []): ConvState {
+  const state: ConvState = {};
+  const msgs = [...history].reverse(); // newest -> oldest
+
+  // Pass 1: user messages — explicit product, color, size mentions.
+  for (const m of msgs) {
+    if (m.role !== "user") continue;
+    const text = m.content ?? "";
+    if (!state.productId) {
+      const pid = PRODUCT_KEYWORDS.find(([re]) => re.test(text))?.[1];
+      if (pid) state.productId = pid;
+    }
+    if (!state.color) {
+      const c = COLOR_KEYWORDS.find(([re]) => re.test(text))?.[1];
+      if (c) state.color = c;
+    }
+    if (!state.size) {
+      const bare = text.match(SIZE_TOKEN_RE);
+      if (bare) state.size = normalizeSizeToken(bare[1]);
+    }
+  }
+
+  // Pass 2: assistant messages — recommended product/size fallback.
+  if (!state.productId || !state.size) {
+    for (const m of msgs) {
+      if (m.role !== "assistant") continue;
+      const text = m.content ?? "";
+      if (!state.productId) {
+        const pid = PRODUCT_KEYWORDS.find(([re]) => re.test(text))?.[1];
+        if (pid) state.productId = pid;
+      }
+      if (!state.size) {
+        // take the LAST "size X" mention — reason text may cite an earlier base size
+        const matches = [...text.matchAll(REC_SIZE_RE)];
+        const rec = matches.at(-1);
+        if (rec) state.size = normalizeSizeToken(rec[1]);
+      }
+    }
+  }
+  return state;
+}
+
+function stockProblemReply(
+  items: OrderItem[],
+  events: StoreEventPayload[],
+): DemoResult {
+  const products: Product[] = [];
+  const notes: string[] = [];
+  for (const i of items) {
+    const p = getProduct(i.productId);
+    if (!p) continue;
+    products.push(p);
+    const qty = stockFor(p, i.color, i.size);
+    events.push({
+      type: "out_of_stock_request",
+      productId: p.id,
+      color: i.color,
+      size: i.size,
+    });
+    if (qty === 0) {
+      const variants = inStockVariants(p, i.color);
+      notes.push(
+        `${p.name} warna ${i.color} size ${i.size} habis.${variants ? ` Yang masih ada: ${variants}.` : ""}`,
+      );
+    } else {
+      notes.push(`${p.name} warna ${i.color} size ${i.size} sisa ${qty} pcs — mau kurangi jumlahnya?`);
+    }
+  }
+  const facts = collectFacts(products);
+  return {
+    text: `Maaf, belum bisa dipesan: ${notes.join(" ")} Atau cek varian lain dulu ya.`,
+    products,
+    sizes: facts.sizes,
+    stockValues: facts.stockValues,
+    events,
+  };
+}
+
+const ID_NUM: Record<string, number> = {
+  satu: 1, dua: 2, tiga: 3, empat: 4, lima: 5, enam: 6, tujuh: 7, delapan: 8, sembilan: 9, sepuluh: 10,
+};
+
+function findQty(message: string): number | undefined {
+  const m =
+    message.match(/(\d{1,2})\s*(?:pcs|buah|unit|item)/i) ??
+    message.match(/(?:pesan|order|beli|ambil|jumlah|qty)\D{0,12}(\d{1,2})\b/i) ??
+    message.match(/\b(satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh)\b/i);
+  if (!m) return undefined;
+  const n = /^\d+$/.test(m[1]) ? Number(m[1]) : ID_NUM[m[1].toLowerCase()];
+  return n && n >= 1 && n <= 10 ? n : undefined;
+}
+
 export function demoReply(input: {
   message: string;
   productId?: string;
   cart?: OrderItem[];
+  history?: { role: string; content: string }[];
 }): DemoResult {
   const msg = input.message.trim();
   const events: StoreEventPayload[] = [];
@@ -283,17 +393,35 @@ export function demoReply(input: {
   // --- Order / checkout ---
   const wantsOrder = /pesan|beli|order|checkout|mau ambil|reservasi|keranjang/i.test(msg);
   if (wantsOrder) {
-    const items: OrderItem[] = [];
-    const qtyMatch = msg.match(/(\d+)\s*(pcs|buah|unit|item)/i);
-    const qty = qtyMatch ? Math.min(Number(qtyMatch[1]), 10) : 1;
-    if (product) {
-      const c = color ?? product.colors[0].name;
-      const s = size ?? product.sizes[0];
-      items.push({ productId: product.id, color: c, size: s, qty });
-    } else if (input.cart?.length) {
-      items.push(...input.cart);
+    const state = conversationState(input.history ?? []);
+    const qty = findQty(msg) ?? 1;
+
+    // Resolve product: explicit mention > cart > conversation state.
+    let orderProduct = product;
+    if (!orderProduct && input.cart?.length) {
+      // cart items are used as-is below
+    } else if (!orderProduct && state.productId) {
+      orderProduct = getProduct(state.productId);
     }
-    if (!items.length) {
+
+    if (input.cart?.length) {
+      const order = buildOrderSummary(input.cart);
+      if (!order) {
+        return stockProblemReply(input.cart, events);
+      }
+      const products = input.cart.map((i) => getProduct(i.productId)).filter(Boolean) as Product[];
+      const facts = collectFacts(products);
+      return {
+        text: `Oke, ini draft pesanannya:\n\n${order.message}\n\nPilih channel checkout di bawah ya: WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`,
+        products,
+        sizes: facts.sizes,
+        stockValues: facts.stockValues,
+        events,
+        order: { message: order.message, channels: order.channels },
+      };
+    }
+
+    if (!orderProduct) {
       return {
         text: "Siap! Produk apa yang mau kamu pesan? Sebutkan nama produk, warna, dan ukuran (contoh: Payload Tee obsidian M).",
         products: [],
@@ -302,23 +430,42 @@ export function demoReply(input: {
         events,
       };
     }
-    const order = buildOrderSummary(items);
-    if (!order) {
-      const bad = items
-        .map((i) => {
-          const p = getProduct(i.productId);
-          return p ? `${p.name} ${i.color} ${i.size} (stok tidak cukup)` : i.productId;
-        })
-        .join(", ");
+
+    // Resolve color: explicit > conversation state > first available.
+    let orderColor = color ?? state.color;
+    if (orderColor && !getColor(orderProduct, orderColor)) {
+      const avail = orderProduct.colors.map((c) => c.name).join(", ");
       return {
-        text: `Maaf, beberapa item belum bisa dipesan: ${bad}. Coba cek stok atau ukuran lain ya.`,
-        products: items.map((i) => getProduct(i.productId)).filter(Boolean) as Product[],
-        sizes: [],
+        text: `${orderProduct.name} tidak punya warna ${orderColor}. Warna yang tersedia: ${avail}. Mau yang mana?`,
+        products: [orderProduct],
+        sizes: orderProduct.sizes,
         stockValues: [],
         events,
       };
     }
-    const products = items.map((i) => getProduct(i.productId)).filter(Boolean) as Product[];
+    orderColor = orderColor ?? orderProduct.colors[0].name;
+
+    // Resolve size: explicit > conversation state (e.g. recommended size) > ask.
+    let orderSize = size ?? state.size;
+    if (orderSize && !orderProduct.sizes.includes(orderSize)) orderSize = undefined;
+    if (!orderSize) {
+      return {
+        text: `${orderProduct.name} mau di warna ${orderColor} — ukuran berapa? Kalau belum tahu, kasih tahu tinggi dan berat badanmu, nanti aku hitungkan.`,
+        products: [orderProduct],
+        sizes: orderProduct.sizes,
+        stockValues: [],
+        events,
+      };
+    }
+
+    const items: OrderItem[] = [
+      { productId: orderProduct.id, color: orderColor, size: orderSize, qty },
+    ];
+    const order = buildOrderSummary(items);
+    if (!order) {
+      return stockProblemReply(items, events);
+    }
+    const products = [orderProduct];
     const facts = collectFacts(products);
     return {
       text: `Oke, ini draft pesanannya:\n\n${order.message}\n\nPilih channel checkout di bawah ya: WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`,
