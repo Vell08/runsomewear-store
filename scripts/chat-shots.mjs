@@ -8,11 +8,7 @@ const base = process.argv[2] || "http://localhost:3000";
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "shots");
 mkdirSync(out, { recursive: true });
 
-const browser = await chromium.launch({
-  executablePath:
-    process.env.CHROME_PATH ||
-    "C:/Users/Handi/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
-});
+const browser = await chromium.launch();
 
 async function run(viewport, prefix) {
   const page = await browser.newPage({ viewport });

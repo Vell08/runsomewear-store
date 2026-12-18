@@ -8,11 +8,7 @@ const base = process.argv[2] || "http://localhost:3000";
 const out = join(dirname(fileURLToPath(import.meta.url)), "..", "shots");
 mkdirSync(out, { recursive: true });
 
-const browser = await chromium.launch({
-  executablePath:
-    process.env.CHROME_PATH ||
-    "C:/Users/Handi/AppData/Local/ms-playwright/chromium-1259/chrome-win64/chrome.exe",
-});
+const browser = await chromium.launch();
 
 for (const [w, h, name] of [
   [1440, 900, "chat-1440"],

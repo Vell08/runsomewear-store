@@ -165,7 +165,7 @@ export async function POST(req: NextRequest) {
       message: lastUser.content,
       productId: body.productId,
       cart: body.cart,
-      history: body.messages,
+      history: body.messages?.slice(-MAX_HISTORY),
     });
     for (const p of result.products) addProductFacts(facts, p);
     for (const s of result.sizes) if (!facts.sizes.includes(s)) facts.sizes.push(s);
@@ -228,7 +228,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ reply: finalText, demo: false, order: lastOrder });
   } catch (err) {
     console.error("[rws:chat] LLM error, falling back to demo:", err);
-    const result = demoReply({ message: lastUser.content, productId: body.productId, cart: body.cart, history: body.messages });
+    const result = demoReply({ message: lastUser.content, productId: body.productId, cart: body.cart, history: body.messages?.slice(-MAX_HISTORY) });
     return NextResponse.json({ reply: result.text, demo: true, order: result.order ?? null });
   }
 }
