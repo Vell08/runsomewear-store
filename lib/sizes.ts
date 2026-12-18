@@ -1,0 +1,128 @@
+import { getCatalog, getColor, getProduct, stockFor } from "./catalog";
+
+
+const APPAREL_SIZES = ["S", "M", "L", "XL", "XXL"];
+
+function clampIndex(idx: number, max: number): number {
+  return Math.max(0, Math.min(idx, max));
+}
+
+/**
+ * Deterministic size recommendation based on size_guide.body_ranges + fit_rule.
+ * fit: "fitted" | "regular" | "relaxed" (longgar => relaxed).
+ */
+export function recommendSize(input: {
+  productId: string;
+  heightCm: number;
+  weightKg: number;
+  fit: "fitted" | "regular" | "relaxed";
+}): {
+  size: string;
+  reason: string;
+  stockByColor: Record<string, number>;
+} | null {
+  const product = getProduct(input.productId);
+  if (!product) return null;
+  const guide = getCatalog().size_guide;
+
+  // Non-apparel products (one-size or sock sizes): no height/weight mapping.
+  const isApparel = product.sizes.every((s) => APPAREL_SIZES.includes(s));
+  if (!isApparel) {
+    const size = product.sizes.includes("One size")
+      ? "One size"
+      : product.sizes[Math.floor(product.sizes.length / 2)];
+    const stockByColor: Record<string, number> = {};
+    for (const c of product.colors) stockByColor[c.name] = c.stock[size] ?? 0;
+    return {
+      size,
+      reason: `Produk ini tidak memakai size S–XXL; rekomendasi ${size} berdasarkan panduan produk.`,
+      stockByColor,
+    };
+  }
+
+  // Base size = range with the smallest normalized distance to the
+  // measurements (works both inside and outside the published ranges).
+  const ranges = guide.body_ranges;
+  const span = (r: string) => {
+    const [lo, hi] = r.split("-").map(Number);
+    return { lo, hi, mid: (lo + hi) / 2, size: Math.max(hi - lo, 1) };
+  };
+  let baseIdx = 0;
+  let bestScore = Infinity;
+  ranges.forEach((r, i) => {
+    const h = span(r.height_cm);
+    const w = span(r.weight_kg);
+    const score =
+      Math.abs(input.heightCm - h.mid) / h.size + Math.abs(input.weightKg - w.mid) / w.size;
+    if (score < bestScore) {
+      bestScore = score;
+      baseIdx = i;
+    }
+  });
+
+  const fitShift = input.fit === "fitted" ? -1 : input.fit === "relaxed" ? 1 : 0;
+  const sizeIdx = clampIndex(baseIdx + fitShift, APPAREL_SIZES.length - 1);
+  const size = APPAREL_SIZES[sizeIdx];
+  if (!product.sizes.includes(size)) {
+    // product lacks this size; pick nearest available
+    const fallback = product.sizes
+      .map((s) => APPAREL_SIZES.indexOf(s))
+      .filter((i) => i >= 0)
+      .sort((a, b) => Math.abs(a - sizeIdx) - Math.abs(b - sizeIdx))[0];
+    const fbSize = APPAREL_SIZES[fallback];
+    const stockByColor: Record<string, number> = {};
+    for (const c of product.colors) stockByColor[c.name] = c.stock[fbSize] ?? 0;
+    return {
+      size: fbSize,
+      reason: `Size ${size} tidak tersedia untuk produk ini; ${fbSize} adalah yang paling mendekati.`,
+      stockByColor,
+    };
+  }
+
+  const baseSize = APPAREL_SIZES[baseIdx];
+  const reason =
+    input.fit === "relaxed"
+      ? `Tinggi ${input.heightCm} cm dan berat ${input.weightKg} kg masuk size dasar ${baseSize}; karena kamu suka longgar, naik satu ke ${size}.`
+      : input.fit === "fitted"
+        ? `Tinggi ${input.heightCm} cm dan berat ${input.weightKg} kg masuk size dasar ${baseSize}; karena kamu suka pas, turun satu ke ${size}.`
+        : `Tinggi ${input.heightCm} cm dan berat ${input.weightKg} kg sesuai size ${size} dengan fit regular.`;
+
+  const stockByColor: Record<string, number> = {};
+  for (const c of product.colors) stockByColor[c.name] = stockFor(product, c.name, size);
+  return { size, reason, stockByColor };
+}
+
+export type OrderItem = { productId: string; color: string; size: string; qty: number };
+
+export function buildWhatsAppOrder(items: OrderItem[]): {
+  message: string;
+  url: string;
+} | null {
+  const lines: string[] = [];
+  let total = 0;
+  for (const item of items) {
+    const product = getProduct(item.productId);
+    if (!product) continue;
+    const color = getColor(product, item.color);
+    if (!color) continue;
+    const stock = color.stock[item.size] ?? 0;
+    if (stock < item.qty) continue;
+    const subtotal = product.price_idr * item.qty;
+    total += subtotal;
+    lines.push(
+      `- ${product.name} (${item.color}, ${item.size}) x${item.qty} — Rp${product.price_idr.toLocaleString("id-ID")}`,
+    );
+  }
+  if (!lines.length) return null;
+  const message = [
+    "Halo RUNsomeWEAR! Saya mau pesan:",
+    ...lines,
+    `Total: Rp${total.toLocaleString("id-ID")}`,
+    "Terima kasih!",
+  ].join("\n");
+  const number = process.env.NEXT_PUBLIC_WA_NUMBER || "6281234567899";
+  return {
+    message,
+    url: `https://wa.me/${number}?text=${encodeURIComponent(message)}`,
+  };
+}
