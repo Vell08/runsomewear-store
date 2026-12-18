@@ -53,3 +53,5 @@ server.log
 test-results/
 playwright-report/
 *.png
+!app/*.png
+!public/**/*.png

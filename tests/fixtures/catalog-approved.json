@@ -1,0 +1,395 @@
+{
+  "brand": {
+    "name": "RUNsomeWEAR",
+    "note": "Fictional brand for a portfolio demo",
+    "palette": {
+      "warm_bone": "#F2F1EC",
+      "obsidian": "#1C1B19",
+      "ash_taupe": "#A09D91",
+      "deep_olive": "#495444",
+      "electric_lime": "#CCFF00"
+    }
+  },
+  "products": [
+    {
+      "id": "payload-tee",
+      "name": "Payload Tee",
+      "category": "Kaos lari",
+      "price_idr": 149000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/payload-tee-obsidian.webp",
+          "stock": {
+            "S": 8,
+            "M": 15,
+            "L": 12,
+            "XL": 6,
+            "XXL": 3
+          }
+        },
+        {
+          "name": "bone",
+          "hex": "#F2F1EC",
+          "image": "products/payload-tee-bone.webp",
+          "stock": {
+            "S": 5,
+            "M": 9,
+            "L": 7,
+            "XL": 0,
+            "XXL": 2
+          }
+        }
+      ],
+      "material": "100% poliester daur ulang (mesh), 140 gsm, cepat kering",
+      "care": "Cuci mesin dengan air dingin, jangan dikeringkan dengan mesin pengering, jangan setrika bagian logo"
+    },
+    {
+      "id": "decrypt-shorts",
+      "name": "Decrypt Shorts",
+      "category": "Celana pendek lari",
+      "price_idr": 179000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/decrypt-shorts-obsidian.webp",
+          "stock": {
+            "S": 6,
+            "M": 12,
+            "L": 10,
+            "XL": 5,
+            "XXL": 2
+          }
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/decrypt-shorts-olive.webp",
+          "stock": {
+            "S": 4,
+            "M": 8,
+            "L": 6,
+            "XL": 3,
+            "XXL": 0
+          }
+        }
+      ],
+      "material": "88% poliester, 12% spandex; dengan inner liner; saku belakang beritsleting",
+      "care": "Cuci mesin dengan air dingin, keringkan dengan diangin-anginkan"
+    },
+    {
+      "id": "firewall-jacket",
+      "name": "Firewall Jacket",
+      "category": "Windbreaker",
+      "price_idr": 349000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/firewall-jacket-obsidian.webp",
+          "stock": {
+            "S": 3,
+            "M": 6,
+            "L": 5,
+            "XL": 2,
+            "XXL": 1
+          }
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/firewall-jacket-olive.webp",
+          "stock": {
+            "S": 2,
+            "M": 0,
+            "L": 4,
+            "XL": 2,
+            "XXL": 1
+          }
+        }
+      ],
+      "material": "100% nylon ripstop dengan lapisan water-repellent; bisa dilipat masuk ke sakunya sendiri",
+      "care": "Cuci tangan atau mesin mode lembut dengan air dingin, keringkan dengan diangin-anginkan, jangan pakai pelembut"
+    },
+    {
+      "id": "rootkit-hoodie",
+      "name": "Rootkit Hoodie",
+      "category": "Hoodie",
+      "price_idr": 299000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "taupe",
+          "hex": "#A09D91",
+          "image": "products/rootkit-hoodie-taupe.webp",
+          "stock": {
+            "S": 5,
+            "M": 10,
+            "L": 9,
+            "XL": 4,
+            "XXL": 2
+          }
+        },
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/rootkit-hoodie-obsidian.webp",
+          "stock": {
+            "S": 4,
+            "M": 8,
+            "L": 0,
+            "XL": 5,
+            "XXL": 2
+          }
+        }
+      ],
+      "material": "100% cotton fleece, 380 gsm",
+      "care": "Cuci dalam keadaan terbalik dengan air dingin, keringkan dengan mesin pengering suhu rendah"
+    },
+    {
+      "id": "patch-cap",
+      "name": "Patch Cap",
+      "category": "Topi",
+      "price_idr": 99000,
+      "sizes": [
+        "One size"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/patch-cap-obsidian.webp",
+          "stock": {
+            "One size": 14
+          }
+        },
+        {
+          "name": "taupe",
+          "hex": "#A09D91",
+          "image": "products/patch-cap-taupe.webp",
+          "stock": {
+            "One size": 9
+          }
+        }
+      ],
+      "material": "Nylon ripstop, ventilasi laser-cut, strap bisa diatur",
+      "care": "Hanya cuci tangan, keringkan dengan diangin-anginkan"
+    },
+    {
+      "id": "ping-socks",
+      "name": "Ping Socks",
+      "category": "Kaus kaki",
+      "price_idr": 49000,
+      "sizes": [
+        "39-42",
+        "43-46"
+      ],
+      "colors": [
+        {
+          "name": "bone",
+          "hex": "#F2F1EC",
+          "image": "products/ping-socks-bone.webp",
+          "stock": {
+            "39-42": 20,
+            "43-46": 18
+          }
+        },
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/ping-socks-obsidian.webp",
+          "stock": {
+            "39-42": 15,
+            "43-46": 0
+          }
+        }
+      ],
+      "material": "75% katun, 20% poliester, 5% spandex; sol berbantalan",
+      "care": "Cuci mesin dengan air hangat, keringkan dengan mesin pengering suhu rendah"
+    },
+    {
+      "id": "cache-bag",
+      "name": "Cache Bag",
+      "category": "Tas sepatu",
+      "price_idr": 119000,
+      "sizes": [
+        "One size"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/cache-bag-obsidian.webp",
+          "stock": {
+            "One size": 11
+          }
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/cache-bag-olive.webp",
+          "stock": {
+            "One size": 0
+          }
+        }
+      ],
+      "material": "Nylon 210D dengan panel mesh berventilasi; muat sepatu sampai ukuran EU 46",
+      "care": "Lap hingga bersih atau cuci tangan, keringkan dengan diangin-anginkan"
+    }
+  ],
+  "size_guide": {
+    "note": "Fictional demo data. Unisex sizing; measurements in cm (garment flat-lay chest x2, body length from shoulder).",
+    "body_ranges": {
+      "S": {
+        "height_cm": [
+          155,
+          165
+        ],
+        "weight_kg": [
+          45,
+          55
+        ]
+      },
+      "M": {
+        "height_cm": [
+          163,
+          172
+        ],
+        "weight_kg": [
+          55,
+          65
+        ]
+      },
+      "L": {
+        "height_cm": [
+          170,
+          178
+        ],
+        "weight_kg": [
+          65,
+          75
+        ]
+      },
+      "XL": {
+        "height_cm": [
+          176,
+          184
+        ],
+        "weight_kg": [
+          75,
+          85
+        ]
+      },
+      "XXL": {
+        "height_cm": [
+          182,
+          190
+        ],
+        "weight_kg": [
+          85,
+          100
+        ]
+      }
+    },
+    "fit_rule": "Pick the larger of the height-based and weight-based size; 'relaxed' preference = one size up, 'fitted' = one size down (stay within S-XXL).",
+    "charts": {
+      "payload-tee": {
+        "fit": "regular",
+        "chest_cm": {
+          "S": 96,
+          "M": 102,
+          "L": 108,
+          "XL": 114,
+          "XXL": 120
+        },
+        "length_cm": {
+          "S": 68,
+          "M": 70,
+          "L": 72,
+          "XL": 74,
+          "XXL": 76
+        }
+      },
+      "decrypt-shorts": {
+        "fit": "regular",
+        "waist_cm": {
+          "S": "66-74",
+          "M": "74-82",
+          "L": "82-90",
+          "XL": "90-98",
+          "XXL": "98-106"
+        },
+        "inseam_cm": 13
+      },
+      "firewall-jacket": {
+        "fit": "regular",
+        "chest_cm": {
+          "S": 104,
+          "M": 110,
+          "L": 116,
+          "XL": 122,
+          "XXL": 128
+        },
+        "length_cm": {
+          "S": 68,
+          "M": 70,
+          "L": 72,
+          "XL": 74,
+          "XXL": 76
+        }
+      },
+      "rootkit-hoodie": {
+        "fit": "relaxed",
+        "chest_cm": {
+          "S": 112,
+          "M": 118,
+          "L": 124,
+          "XL": 130,
+          "XXL": 136
+        },
+        "length_cm": {
+          "S": 68,
+          "M": 70,
+          "L": 72,
+          "XL": 74,
+          "XXL": 76
+        }
+      },
+      "ping-socks": {
+        "eu_shoe": {
+          "39-42": "EU 39-42",
+          "43-46": "EU 43-46"
+        }
+      }
+    }
+  }
+}

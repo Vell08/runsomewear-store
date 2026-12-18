@@ -214,14 +214,20 @@ function SizeGuide({
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const chartKey = /celana|pendek|shorts/i.test(product.category)
-    ? "celana_pendek"
-    : /kaos|tee|lari/i.test(product.category)
-      ? "kaos_lari"
-      : /topi|tas|aksesori|kaos kaki/i.test(product.category)
-        ? "aksesori"
-        : "apparel";
-  const chart = guide.charts[chartKey] ?? guide.charts.apparel;
+  const chart = guide.charts[product.id];
+  const sizes = product.sizes;
+  // Metric columns = chart keys whose value is a per-size map; scalars render as notes.
+  const metricCols = chart
+    ? Object.entries(chart).filter(
+        ([k, v]) => k !== "fit" && v !== null && typeof v === "object",
+      )
+    : [];
+  const notes = chart
+    ? Object.entries(chart).filter(
+        ([k, v]) => k !== "fit" && (v === null || typeof v !== "object"),
+      )
+    : [];
+  const fitNote = chart && typeof chart.fit === "string" ? `Fit: ${chart.fit}` : null;
 
   return (
     <div
@@ -252,6 +258,9 @@ function SizeGuide({
         <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-olive">
           Rentang badan
         </h3>
+        {guide.note && (
+          <p className="mt-2 text-xs text-obsidian/75">{guide.note}</p>
+        )}
         <table className="mt-2 w-full text-sm">
           <thead>
             <tr className="border-b border-taupe/40 text-left text-xs text-obsidian/75">
@@ -261,44 +270,67 @@ function SizeGuide({
             </tr>
           </thead>
           <tbody>
-            {guide.body_ranges.map((r) => (
-              <tr key={r.size} className="border-b border-taupe/20">
-                <td className="py-1.5 pr-2 font-bold">{r.size}</td>
-                <td className="py-1.5 pr-2">{r.height_cm}</td>
-                <td className="py-1.5">{r.weight_kg}</td>
+            {Object.entries(guide.body_ranges).map(([size, r]) => (
+              <tr key={size} className="border-b border-taupe/20">
+                <td className="py-1.5 pr-2 font-bold">{size}</td>
+                <td className="py-1.5 pr-2">{r.height_cm.join("–")}</td>
+                <td className="py-1.5">{r.weight_kg.join("–")}</td>
               </tr>
             ))}
           </tbody>
         </table>
         <p className="mt-2 text-xs text-obsidian/75">{guide.fit_rule}</p>
 
-        <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-olive">
-          Tabel ukuran garment
-        </h3>
-        <div className="mt-2 overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="border-b border-taupe/40 text-left text-xs text-obsidian/75">
-                {Object.keys(chart[0] ?? {}).map((k) => (
-                  <th key={k} className="py-1.5 pr-3 capitalize">
-                    {k.replace(/_cm$/, " (cm)").replace(/_/g, " ")}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {chart.map((row, i) => (
-                <tr key={i} className="border-b border-taupe/20">
-                  {Object.values(row).map((v, j) => (
-                    <td key={j} className="py-1.5 pr-3">
-                      {j === 0 ? <span className="font-bold">{v}</span> : v}
-                    </td>
+        {metricCols.length > 0 && (
+          <>
+            <h3 className="mt-5 text-sm font-bold uppercase tracking-wider text-olive">
+              Tabel ukuran garment
+            </h3>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="border-b border-taupe/40 text-left text-xs text-obsidian/75">
+                    <th className="py-1.5 pr-3">Size</th>
+                    {metricCols.map(([k]) => (
+                      <th key={k} className="py-1.5 pr-3 capitalize">
+                        {k.replace(/_cm$/, " (cm)").replace(/_/g, " ")}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sizes.map((s) => (
+                    <tr key={s} className="border-b border-taupe/20">
+                      <td className="py-1.5 pr-3 font-bold">{s}</td>
+                      {metricCols.map(([k, v]) => {
+                        const map = v as Record<string, unknown>;
+                        const cell = map[s] ?? map[Object.keys(map)[0]];
+                        return (
+                          <td key={k} className="py-1.5 pr-3">
+                            {typeof cell === "object" && cell !== null
+                              ? JSON.stringify(cell)
+                              : String(cell ?? "—")}
+                          </td>
+                        );
+                      })}
+                    </tr>
                   ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {fitNote && <p className="mt-2 text-xs text-obsidian/75">{fitNote}</p>}
+        {notes.map(([k, v]) => (
+          <p key={k} className="mt-1 text-xs text-obsidian/75">
+            {k.replace(/_/g, " ")}: {String(v)}
+          </p>
+        ))}
+        {!chart && (
+          <p className="mt-4 text-sm text-obsidian/75">
+            Produk ini tidak punya tabel garment khusus — lihat rentang badan di atas.
+          </p>
+        )}
       </div>
     </div>
   );

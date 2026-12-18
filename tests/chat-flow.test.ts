@@ -43,7 +43,7 @@ assert.match(r3.text, /taupe/, "should suggest taupe alternative");
 // Turn 4: follow-up variant — taupe L is in stock (10 pcs)
 const r4 = turn("kalau taupe L?");
 console.log("turn 4 ->", r4.text);
-assert.match(r4.text, /taupe L: stok 10 pcs/i);
+assert.match(r4.text, /taupe L: stok 9 pcs/i);
 
 // Turn 5: different product, fully-OOS color
 const r5 = turn("Cache Bag olive ada?");

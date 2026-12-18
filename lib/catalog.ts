@@ -19,9 +19,14 @@ export type Product = {
 };
 
 export type SizeGuide = {
-  body_ranges: { size: string; height_cm: string; weight_kg: string }[];
+  note?: string;
+  body_ranges: Record<
+    string,
+    { height_cm: [number, number]; weight_kg: [number, number] }
+  >;
   fit_rule: string;
-  charts: Record<string, Record<string, string>[]>;
+  // keyed by product id; per-metric objects map size -> measurement
+  charts: Record<string, Record<string, unknown>>;
 };
 
 export type Catalog = {

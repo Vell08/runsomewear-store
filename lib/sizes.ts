@@ -40,25 +40,27 @@ export function recommendSize(input: {
     };
   }
 
-  // Base size = range with the smallest normalized distance to the
-  // measurements (works both inside and outside the published ranges).
+  // Approved fit_rule: pick the larger of the height-based and
+  // weight-based size; 'relaxed' = one size up, 'fitted' = one size down.
   const ranges = guide.body_ranges;
-  const span = (r: string) => {
-    const [lo, hi] = r.split("-").map(Number);
-    return { lo, hi, mid: (lo + hi) / 2, size: Math.max(hi - lo, 1) };
+  const sizeIndexFor = (value: number, key: "height_cm" | "weight_kg"): number => {
+    let best = 0;
+    let bestDist = Infinity;
+    APPAREL_SIZES.forEach((s, i) => {
+      const r = ranges[s];
+      if (!r) return;
+      const [lo, hi] = r[key];
+      const dist = value < lo ? lo - value : value > hi ? value - hi : 0;
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    });
+    return best;
   };
-  let baseIdx = 0;
-  let bestScore = Infinity;
-  ranges.forEach((r, i) => {
-    const h = span(r.height_cm);
-    const w = span(r.weight_kg);
-    const score =
-      Math.abs(input.heightCm - h.mid) / h.size + Math.abs(input.weightKg - w.mid) / w.size;
-    if (score < bestScore) {
-      bestScore = score;
-      baseIdx = i;
-    }
-  });
+  const heightIdx = sizeIndexFor(input.heightCm, "height_cm");
+  const weightIdx = sizeIndexFor(input.weightKg, "weight_kg");
+  const baseIdx = Math.max(heightIdx, weightIdx);
 
   const fitShift = input.fit === "fitted" ? -1 : input.fit === "relaxed" ? 1 : 0;
   const sizeIdx = clampIndex(baseIdx + fitShift, APPAREL_SIZES.length - 1);
