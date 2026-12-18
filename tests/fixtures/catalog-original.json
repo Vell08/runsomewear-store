@@ -1,0 +1,179 @@
+{
+  "brand": {
+    "name": "RUNsomeWEAR",
+    "note": "Fictional brand for a portfolio demo",
+    "palette": {
+      "warm_bone": "#F2F1EC",
+      "obsidian": "#1C1B19",
+      "ash_taupe": "#A09D91",
+      "deep_olive": "#495444",
+      "electric_lime": "#CCFF00"
+    }
+  },
+  "products": [
+    {
+      "id": "payload-tee",
+      "name": "Payload Tee",
+      "category": "Kaos lari",
+      "price_idr": 149000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/payload-tee-obsidian.webp"
+        },
+        {
+          "name": "bone",
+          "hex": "#F2F1EC",
+          "image": "products/payload-tee-bone.webp"
+        }
+      ]
+    },
+    {
+      "id": "decrypt-shorts",
+      "name": "Decrypt Shorts",
+      "category": "Celana pendek lari",
+      "price_idr": 179000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/decrypt-shorts-obsidian.webp"
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/decrypt-shorts-olive.webp"
+        }
+      ]
+    },
+    {
+      "id": "firewall-jacket",
+      "name": "Firewall Jacket",
+      "category": "Windbreaker",
+      "price_idr": 349000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/firewall-jacket-obsidian.webp"
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/firewall-jacket-olive.webp"
+        }
+      ]
+    },
+    {
+      "id": "rootkit-hoodie",
+      "name": "Rootkit Hoodie",
+      "category": "Hoodie",
+      "price_idr": 299000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "colors": [
+        {
+          "name": "taupe",
+          "hex": "#A09D91",
+          "image": "products/rootkit-hoodie-taupe.webp"
+        },
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/rootkit-hoodie-obsidian.webp"
+        }
+      ]
+    },
+    {
+      "id": "patch-cap",
+      "name": "Patch Cap",
+      "category": "Topi",
+      "price_idr": 99000,
+      "sizes": [
+        "One size"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/patch-cap-obsidian.webp"
+        },
+        {
+          "name": "taupe",
+          "hex": "#A09D91",
+          "image": "products/patch-cap-taupe.webp"
+        }
+      ]
+    },
+    {
+      "id": "ping-socks",
+      "name": "Ping Socks",
+      "category": "Kaus kaki",
+      "price_idr": 49000,
+      "sizes": [
+        "39-42",
+        "43-46"
+      ],
+      "colors": [
+        {
+          "name": "bone",
+          "hex": "#F2F1EC",
+          "image": "products/ping-socks-bone.webp"
+        },
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/ping-socks-obsidian.webp"
+        }
+      ]
+    },
+    {
+      "id": "cache-bag",
+      "name": "Cache Bag",
+      "category": "Tas sepatu",
+      "price_idr": 119000,
+      "sizes": [
+        "One size"
+      ],
+      "colors": [
+        {
+          "name": "obsidian",
+          "hex": "#1C1B19",
+          "image": "products/cache-bag-obsidian.webp"
+        },
+        {
+          "name": "olive",
+          "hex": "#495444",
+          "image": "products/cache-bag-olive.webp"
+        }
+      ]
+    }
+  ]
+}

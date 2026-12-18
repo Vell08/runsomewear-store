@@ -51,4 +51,11 @@ console.log("turn 5 ->", r5.text);
 assert.match(r5.text, /olive.*habis/i);
 assert.match(r5.text, /obsidian/i, "should suggest obsidian");
 
+// Turn 6: color + price question must include the price
+const r6 = turn("Patch Cap ada warna apa aja? harganya berapa");
+console.log("turn 6 ->", r6.text);
+assert.match(r6.text, /obsidian/i, "should list obsidian");
+assert.match(r6.text, /taupe/i, "should list taupe");
+assert.match(r6.text, /Rp99\.000/, "must include the price");
+
 console.log("\nchat-flow test passed.");

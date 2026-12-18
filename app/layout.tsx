@@ -10,14 +10,34 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://runsomewear-store.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "RUNsomeWEAR — Streetwear untuk yang lari",
     template: "%s | RUNsomeWEAR",
   },
   description:
-    "RUNsomeWEAR: kaos lari, celana pendek, windbreaker, hoodie, dan aksesori streetwear. Pesan langsung via WhatsApp.",
+    "RUNsomeWEAR: kaos lari, celana pendek, windbreaker, hoodie, dan aksesori streetwear. Checkout via WhatsApp, Shopee, Tokopedia, atau TikTok Shop.",
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: siteUrl,
+    siteName: "RUNsomeWEAR",
+    title: "RUNsomeWEAR — Streetwear untuk yang lari",
+    description:
+      "Kaos lari, celana pendek, windbreaker, hoodie, dan aksesori streetwear. Checkout via WhatsApp, Shopee, Tokopedia, atau TikTok Shop.",
+    images: [`${siteUrl}/brand/lockup-light.png`],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RUNsomeWEAR — Streetwear untuk yang lari",
+    description:
+      "Kaos lari, celana pendek, windbreaker, hoodie, dan aksesori streetwear. Checkout via WhatsApp, Shopee, Tokopedia, atau TikTok Shop.",
+    images: [`${siteUrl}/brand/lockup-light.png`],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

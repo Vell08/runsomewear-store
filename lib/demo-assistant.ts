@@ -344,6 +344,16 @@ function findQty(message: string): number | undefined {
   return n && n >= 1 && n <= 10 ? n : undefined;
 }
 
+const ASKS_PRICE = /harga|price|berapa/i;
+
+/** Append the catalog price when the user asked about price. */
+function withPrice(res: DemoResult, product: Product, msg: string): DemoResult {
+  if (!ASKS_PRICE.test(msg)) return res;
+  const price = formatIDR(product.price_idr);
+  if (res.text.includes(price)) return res;
+  return { ...res, text: `${res.text}\nHarga ${product.name}: ${price}.` };
+}
+
 export function demoReply(input: {
   message: string;
   productId?: string;
@@ -440,7 +450,7 @@ export function demoReply(input: {
   const asksStock =
     /\bada\b|stok|tersedia|habis|masih ada|ready|available|sold out/i.test(msg);
   if (product && asksStock) {
-    return stockReply(product, color, size, events);
+    return withPrice(stockReply(product, color, size, events), product, msg);
   }
 
   // --- Product info question ---
@@ -611,7 +621,7 @@ export function demoReply(input: {
     msg.length <= 80 &&
     (/[?？]/.test(msg) || /\b(kalau|gimana|berapa|kapan|yg|yang)\b/i.test(msg))
   ) {
-    return stockReply(product, color, size, events);
+    return withPrice(stockReply(product, color, size, events), product, msg);
   }
 
   // --- Generic product mention (no specific intent) ---

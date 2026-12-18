@@ -21,7 +21,7 @@ export async function generateMetadata({
   const color = product.colors[0];
   return {
     title: product.name,
-    description: `${product.name} — ${product.category}. ${product.material}. Harga ${formatIDR(product.price_idr)}. Pesan via WhatsApp.`,
+    description: `${product.name} — ${product.category}. ${product.material}. Harga ${formatIDR(product.price_idr)}. Checkout via WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`,
     openGraph: {
       title: `${product.name} | RUNsomeWEAR`,
       description: `${product.category} · ${formatIDR(product.price_idr)}`,
