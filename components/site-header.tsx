@@ -9,7 +9,9 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-taupe/20 bg-obsidian">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="text-lg font-extrabold tracking-tight text-bone">
+        <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-bone">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/emblem-mark-lime.svg" alt="" className="h-7 w-auto" />
           RUNsome<span className="text-lime">WEAR</span>
         </Link>
         <nav aria-label="Navigasi utama">
