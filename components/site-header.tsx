@@ -12,7 +12,9 @@ export default function SiteHeader() {
         <Link href="/" className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-bone">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/emblem-mark-lime.svg" alt="" className="h-7 w-auto" />
-          RUNsome<span className="text-lime">WEAR</span>
+          <span>
+            RUNsome<span className="text-lime">WEAR</span>
+          </span>
         </Link>
         <nav aria-label="Navigasi utama">
           <ul className="flex items-center gap-5 text-sm font-medium">
