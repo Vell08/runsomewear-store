@@ -104,8 +104,8 @@ export default function HomePage() {
 
       {/* Brand story */}
       <section className="bg-olive text-bone">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
-          <div>
+        <div className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+          <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
               Kami meretas rasa malasmu.
             </h2>
@@ -118,21 +118,32 @@ export default function HomePage() {
               seperti data.
             </p>
           </div>
-          <div className="grid grid-cols-3 gap-3">
-            {products.slice(0, 3).map((p) => (
-              <Link
-                key={p.id}
-                href={`/product/${p.id}`}
-                className="relative aspect-[3/4] overflow-hidden rounded-xl bg-bone/10 p-3"
+        </div>
+        <div className="marquee mt-8 overflow-hidden pb-16">
+          <div className="marquee-track flex w-max">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1 || undefined}
+                className="flex gap-3 pr-3"
               >
-                <Image
-                  src={`/${p.colors[0].image}`}
-                  alt={p.name}
-                  fill
-                  sizes="(max-width: 1024px) 30vw, 15vw"
-                  className="object-contain"
-                />
-              </Link>
+                {products.map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/product/${p.id}`}
+                    tabIndex={copy === 1 ? -1 : undefined}
+                    className="group relative block aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-xl bg-bone/10 p-3 sm:w-44"
+                  >
+                    <Image
+                      src={`/${p.colors[0].image}`}
+                      alt={copy === 0 ? p.name : ""}
+                      fill
+                      sizes="(max-width: 640px) 144px, 176px"
+                      className="object-contain transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </Link>
+                ))}
+              </div>
             ))}
           </div>
         </div>
