@@ -44,18 +44,6 @@ export default function ChatWidget() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Lock page scroll while the mobile sheet is open.
-  useEffect(() => {
-    if (!open) return;
-    const mq = window.matchMedia("(max-width: 639px)");
-    if (!mq.matches) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
-  }, [open]);
-
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, open]);
@@ -136,7 +124,7 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Asisten belanja RUNsomeWEAR"
-          className="fixed inset-0 z-50 flex flex-col bg-bone sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[560px] sm:w-[380px] sm:rounded-2xl sm:border sm:border-obsidian/15 sm:shadow-2xl"
+          className="fixed bottom-4 right-4 z-50 flex h-[min(560px,75vh)] w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-2xl border border-obsidian/15 bg-bone shadow-2xl"
         >
           {/* Header with close button */}
           <div className="flex shrink-0 items-center justify-between bg-obsidian px-4 py-3 text-bone">
@@ -199,7 +187,11 @@ export default function ChatWidget() {
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="rounded-lg bg-obsidian px-4 py-2 text-sm font-bold text-lime disabled:opacity-40 focus-visible:outline-lime"
+              className={`rounded-lg px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-lime ${
+                loading || !input.trim()
+                  ? "cursor-not-allowed bg-taupe text-obsidian opacity-50"
+                  : "bg-lime text-obsidian hover:bg-bone"
+              }`}
             >
               Kirim
             </button>
