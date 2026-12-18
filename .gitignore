@@ -48,3 +48,8 @@ shot-*.png
 shots/
 shots*.png
 server.log
+
+# test artifacts
+test-results/
+playwright-report/
+*.png
