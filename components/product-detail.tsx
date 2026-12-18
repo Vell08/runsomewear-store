@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product, SizeGuide } from "@/lib/catalog";
 import { formatIDR } from "@/lib/format";
-import { buildOrderSummary } from "@/lib/sizes";
+import { buildOrderSummary, checkoutChannels } from "@/lib/sizes";
+import { ProductCheckoutButtons } from "@/components/checkout-buttons";
 
 export default function ProductDetail({
   product,
@@ -25,7 +26,12 @@ export default function ProductDetail({
   const order = canOrder
     ? buildOrderSummary([{ productId: product.id, color: color.name, size, qty }])
     : null;
-  const waUrl = order?.channels.find((c) => c.id === "whatsapp")?.url;
+  const channels = order?.channels ?? checkoutChannels("");
+  const disabledHint = !size
+    ? "Pilih ukuran dulu"
+    : selectedStock === 0
+      ? "Ukuran ini habis untuk warna ini."
+      : "Stok tidak cukup untuk jumlah ini.";
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -157,25 +163,13 @@ export default function ProductDetail({
         </div>
 
         {/* Actions */}
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          {waUrl ? (
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 rounded-lg bg-obsidian px-6 py-3.5 text-center text-sm font-bold text-bone transition-colors hover:bg-olive focus-visible:outline-lime"
-            >
-              Pesan via WhatsApp — {formatIDR(product.price_idr * qty)}
-            </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              className="flex-1 cursor-not-allowed rounded-lg bg-taupe/40 px-6 py-3.5 text-sm font-bold text-obsidian/75"
-            >
-              Pilih ukuran yang tersedia
-            </button>
-          )}
+        <div className="mt-6">
+          <ProductCheckoutButtons
+            channels={channels}
+            disabled={!canOrder}
+            primaryLabel={`Pesan via WhatsApp — ${formatIDR(product.price_idr * qty)}`}
+            hint={disabledHint}
+          />
           <button
             type="button"
             onClick={() =>
@@ -188,7 +182,7 @@ export default function ProductDetail({
                 }),
               )
             }
-            className="rounded-lg border-2 border-obsidian px-6 py-3.5 text-sm font-bold transition-colors hover:bg-obsidian hover:text-bone focus-visible:outline-lime"
+            className="mt-3 w-full rounded-lg border-2 border-obsidian px-6 py-3.5 text-sm font-bold transition-colors hover:bg-obsidian hover:text-bone focus-visible:outline-lime"
           >
             Tanya asisten
           </button>

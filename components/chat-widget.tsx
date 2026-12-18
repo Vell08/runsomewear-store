@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ChatCheckoutButtons } from "@/components/checkout-buttons";
+import type { CheckoutChannel } from "@/lib/sizes";
 
-type Channel = { id: string; label: string; url: string };
-type OrderPayload = { message: string; channels: Channel[] };
+type OrderPayload = { message: string; channels: CheckoutChannel[] };
 type Msg = {
   role: "user" | "assistant";
   text: string;
@@ -14,26 +15,6 @@ const WELCOME: Msg = {
   role: "assistant",
   text: "Halo! Aku asisten belanja RUNsomeWEAR. Aku bisa bantu cari ukuran, rekomendasi produk, cek stok & harga, atau merangkai pesananmu.",
 };
-
-function ChannelButtons({ order }: { order: OrderPayload }) {
-  return (
-    <div className="mt-2 grid grid-cols-2 gap-2">
-      {order.channels.map((c) => {
-        const external = c.url.startsWith("http");
-        return (
-          <a
-            key={c.id}
-            href={c.url}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="rounded-lg border border-obsidian bg-bone px-3 py-2 text-center text-xs font-bold text-obsidian transition-colors hover:bg-obsidian hover:text-bone focus-visible:outline-lime"
-          >
-            {c.label}
-          </a>
-        );
-      })}
-    </div>
-  );
-}
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -154,7 +135,7 @@ export default function ChatWidget() {
                   }`}
                 >
                   {m.text}
-                  {m.order && <ChannelButtons order={m.order} />}
+                  {m.order && <ChatCheckoutButtons channels={m.order.channels} />}
                 </div>
               </div>
             ))}
