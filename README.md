@@ -1,6 +1,6 @@
 # RUNsomeWEAR Store
 
-Portfolio demo storefront for RUNsomeWEAR, a fictional Indonesian running/streetwear
+Portfolio demo storefront for RUNsomeWEAR, a fictional running/streetwear
 UMKM brand. Phase 1: storefront + catalog + buyer-side AI shopping assistant +
 WhatsApp ordering. Phase 2 (seller dashboard) is planned — see `lib/events.ts`.
 

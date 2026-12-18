@@ -97,7 +97,7 @@ function alternativesFor(product: Product): Product[] {
   return scored.slice(0, 2);
 }
 
-function inStockVariants(product: Product, color: string, size: string): string {
+function inStockVariants(product: Product, color: string): string {
   const notes: string[] = [];
   const colorObj = getColor(product, color);
   if (colorObj) {
@@ -219,7 +219,7 @@ export function demoReply(input: {
           color: checkColor,
           size: checkSize,
         });
-        const variants = inStockVariants(product, checkColor, checkSize);
+        const variants = inStockVariants(product, checkColor);
         const alts = alternativesFor(product);
         const parts = [
           variants ? `Varian lain yang masih ada: ${variants}.` : "",

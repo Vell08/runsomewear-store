@@ -27,7 +27,7 @@ export default function ShopFilters() {
   const current = (k: string) => params.get(k) ?? "";
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-taupe/30 bg-white/40 p-4">
+    <div className="flex flex-col gap-4 rounded-xl border border-taupe/30 bg-taupe/10 p-4">
       <div>
         <label htmlFor="f-category" className="text-xs font-bold uppercase tracking-wider text-obsidian/75">
           Kategori
@@ -78,7 +78,7 @@ export default function ShopFilters() {
                 }`}
               >
                 <span
-                  className="inline-block h-3 w-3 rounded-full border border-black/20"
+                  className="inline-block h-3 w-3 rounded-full border border-obsidian/20"
                   style={{ backgroundColor: hex }}
                   aria-hidden
                 />

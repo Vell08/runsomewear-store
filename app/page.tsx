@@ -19,7 +19,7 @@ export default function HomePage() {
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-olive">
-            Streetwear · Lari · Jakarta
+            Streetwear · Lari
           </p>
           <h1 className="mt-3 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl">
             Lari dulu.
@@ -59,7 +59,7 @@ export default function HomePage() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-contain transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="absolute bottom-4 left-4 rounded-full bg-obsidian px-3 py-1 text-xs font-bold text-lime">
+          <span className="absolute bottom-4 left-4 rounded-full bg-lime px-3 py-1 text-xs font-bold text-obsidian">
             {featured.name} · {formatIDR(featured.price_idr)}
           </span>
         </Link>
@@ -101,18 +101,18 @@ export default function HomePage() {
       </section>
 
       {/* Brand story */}
-      <section className="bg-obsidian text-bone">
+      <section className="bg-olive text-bone">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Dibuat di Jakarta, dipakai di mana pun kamu lari.
+              Dibuat untuk lari, dipakai di mana pun.
             </h2>
-            <p className="mt-4 text-bone/70">
+            <p className="mt-4 text-bone">
               RUNsomeWEAR adalah brand UMKM yang percaya performance gear tidak harus
               terlihat teknis. Setiap piece didesain untuk training harian — dari jalan
               pagi di kota sampai long run di weekend.
             </p>
-            <p className="mt-3 text-bone/70">
+            <p className="mt-3 text-bone">
               Nama-nama produk kami mengambil inspirasi dari dunia keamanan siber:
               Payload, Decrypt, Firewall, Rootkit — karena data dan mileage sama-sama
               perlu dilindungi.

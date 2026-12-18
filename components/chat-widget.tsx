@@ -15,7 +15,7 @@ function WaButton({ url }: { url: string }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-2 inline-block rounded-lg bg-[#25D366] px-4 py-2 text-xs font-bold text-white"
+      className="mt-2 inline-block rounded-lg bg-[#25D366] px-4 py-2 text-xs font-bold text-obsidian"
     >
       Kirim via WhatsApp →
     </a>
@@ -114,7 +114,7 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label="Asisten belanja RUNsomeWEAR"
-          className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-taupe/40 bg-bone shadow-2xl sm:right-5"
+          className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-taupe/40 bg-olive/10 shadow-2xl sm:right-5"
         >
           <div className="bg-obsidian px-4 py-3 text-bone">
             <p className="text-sm font-bold">Asisten RUNsomeWEAR</p>
@@ -128,7 +128,7 @@ export default function ChatWidget() {
                   className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     m.role === "user"
                       ? "rounded-br-sm bg-obsidian text-bone"
-                      : "rounded-bl-sm bg-white text-obsidian shadow-sm"
+                      : "rounded-bl-sm bg-bone text-obsidian shadow-sm"
                   }`}
                 >
                   {m.text}
@@ -138,7 +138,7 @@ export default function ChatWidget() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-sm bg-white px-3.5 py-2.5 text-sm text-obsidian/75 shadow-sm">
+                <div className="rounded-2xl rounded-bl-sm bg-bone px-3.5 py-2.5 text-sm text-obsidian/75 shadow-sm">
                   Mengetik…
                 </div>
               </div>
@@ -159,7 +159,7 @@ export default function ChatWidget() {
               placeholder="Tanya produk, ukuran, stok…"
               maxLength={500}
               aria-label="Pesan untuk asisten"
-              className="min-w-0 flex-1 rounded-lg border border-taupe/50 bg-white px-3 py-2 text-sm focus-visible:outline-lime"
+              className="min-w-0 flex-1 rounded-lg border border-taupe/50 bg-bone px-3 py-2 text-sm focus-visible:outline-lime"
             />
             <button
               type="submit"

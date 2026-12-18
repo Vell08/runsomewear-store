@@ -73,7 +73,7 @@ export default function ProductDetail({
                   }`}
                 >
                   <span
-                    className="inline-block h-4 w-4 rounded-full border border-black/20"
+                    className="inline-block h-4 w-4 rounded-full border border-obsidian/20"
                     style={{ backgroundColor: c.hex }}
                     aria-hidden
                   />
