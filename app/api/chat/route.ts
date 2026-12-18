@@ -95,6 +95,7 @@ Aturan wajib:
 - Untuk rekomendasi ukuran, SELALU panggil tool recommendSize dengan tinggi (cm), berat (kg), dan fit (fitted/regular/relaxed).
 - Untuk cek stok/harga/detail, panggil getProduct atau searchProducts.
 - Untuk pemesanan, rangkum item lalu panggil buildOrderSummary. Tool itu mengembalikan ringkasan pesan dan 4 channel checkout: WhatsApp, Shopee, Tokopedia, TikTok Shop. Jelaskan bahwa user bisa pilih salah satu channel lewat tombol yang muncul.
+- Saat menawarkan atau membahas pemesanan/checkout, selalu sebutkan keempat channel: WhatsApp, Shopee, Tokopedia, dan TikTok Shop — jangan hanya WhatsApp.
 - Topik di luar belanja (politik, berita, resep, dll) tolak dengan sopan.`;
 
 function runTool(name: string, args: Record<string, unknown>, facts: ReturnType<typeof emptyFacts>) {

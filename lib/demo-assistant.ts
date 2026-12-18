@@ -146,7 +146,7 @@ export function demoReply(input: {
   // --- Greeting ---
   if (/^(halo|hai|hi|hey|pagi|siang|sore|malam|selamat)[\s!.?]*$/i.test(msg)) {
     return {
-      text: "Halo! Aku asisten belanja RUNsomeWEAR. Aku bisa bantu cari ukuran, rekomendasi produk, cek stok & harga, atau merangkai pesananmu lewat WhatsApp. Mau mulai dari mana?",
+      text: "Halo! Aku asisten belanja RUNsomeWEAR. Aku bisa bantu cari ukuran, rekomendasi produk, cek stok & harga, atau merangkai pesananmu. Mau mulai dari mana?",
       products: [],
       sizes: [],
       stockValues: [],
@@ -186,7 +186,7 @@ export function demoReply(input: {
     facts.sizes.push(rec.size);
     facts.stockValues.push(...Object.values(rec.stockByColor));
     return {
-      text: `${rec.reason}\n\nRekomendasi: ${product.name} size ${rec.size}. Stok per warna — ${stockNote}. Mau langsung pesan via WhatsApp?`,
+      text: `${rec.reason}\n\nRekomendasi: ${product.name} size ${rec.size}. Stok per warna — ${stockNote}. Mau aku buatkan ringkasan pesanannya? Nanti bisa checkout lewat WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`,
       products,
       sizes: facts.sizes,
       stockValues: facts.stockValues,
@@ -386,7 +386,7 @@ export function demoReply(input: {
 
   // --- Fallback ---
   return {
-    text: "Aku asisten belanja RUNsomeWEAR. Kamu bisa tanya rekomendasi produk, cek stok & harga, minta rekomendasi ukuran (kasih tahu tinggi, berat, dan preferensi fit), atau minta aku rangkai pesanan via WhatsApp.",
+    text: "Aku asisten belanja RUNsomeWEAR. Kamu bisa tanya rekomendasi produk, cek stok & harga, minta rekomendasi ukuran (kasih tahu tinggi, berat, dan preferensi fit), atau minta aku rangkai pesananmu.",
     products: [],
     sizes: [],
     stockValues: [],

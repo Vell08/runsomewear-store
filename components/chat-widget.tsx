@@ -44,8 +44,20 @@ export default function ChatWidget() {
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Lock page scroll while the mobile sheet is open.
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+    if (!open) return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    if (!mq.matches) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [messages, open]);
 
   useEffect(() => {
@@ -100,17 +112,15 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* Floating button */}
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? "Tutup asisten belanja" : "Buka asisten belanja"}
-        aria-expanded={open}
-        className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-obsidian text-2xl text-lime shadow-lg transition-transform hover:scale-105 focus-visible:outline-lime"
-      >
-        {open ? (
-          "✕"
-        ) : (
+      {/* Floating launcher — hidden while panel is open */}
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Buka asisten belanja"
+          aria-expanded={open}
+          className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-obsidian text-lime shadow-lg transition-transform hover:scale-105 focus-visible:outline-lime"
+        >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path
               d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"
@@ -119,28 +129,40 @@ export default function ChatWidget() {
               strokeLinejoin="round"
             />
           </svg>
-        )}
-      </button>
+        </button>
+      )}
 
       {open && (
         <div
           role="dialog"
           aria-label="Asisten belanja RUNsomeWEAR"
-          className="fixed bottom-24 right-4 z-50 flex h-[480px] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl border border-taupe/40 bg-olive/10 shadow-2xl sm:right-5"
+          className="fixed inset-0 z-50 flex flex-col bg-bone sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[560px] sm:w-[380px] sm:rounded-2xl sm:border sm:border-obsidian/15 sm:shadow-2xl"
         >
-          <div className="bg-obsidian px-4 py-3 text-bone">
-            <p className="text-sm font-bold">Asisten RUNsomeWEAR</p>
-            <p className="text-xs text-bone/60">Online — bantu pilih produk & ukuran</p>
+          {/* Header with close button */}
+          <div className="flex shrink-0 items-center justify-between bg-obsidian px-4 py-3 text-bone">
+            <div>
+              <p className="text-sm font-bold">Asisten RUNsomeWEAR</p>
+              <p className="text-xs text-bone/60">Online — bantu pilih produk & ukuran</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Tutup asisten belanja"
+              className="rounded-lg px-2.5 py-1 text-sm font-bold text-bone transition-colors hover:bg-bone/10 focus-visible:outline-lime"
+            >
+              ✕
+            </button>
           </div>
 
-          <div ref={listRef} className="flex-1 space-y-3 overflow-y-auto p-3">
+          {/* Messages */}
+          <div ref={listRef} className="thin-scroll min-h-0 flex-1 space-y-3 overflow-y-auto p-4">
             {messages.map((m, i) => (
               <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
                 <div
                   className={`max-w-[85%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                     m.role === "user"
                       ? "rounded-br-sm bg-obsidian text-bone"
-                      : "rounded-bl-sm bg-bone text-obsidian shadow-sm"
+                      : "rounded-bl-sm bg-taupe/15 text-obsidian"
                   }`}
                 >
                   {m.text}
@@ -150,15 +172,16 @@ export default function ChatWidget() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="rounded-2xl rounded-bl-sm bg-bone px-3.5 py-2.5 text-sm text-obsidian/75 shadow-sm">
+                <div className="rounded-2xl rounded-bl-sm bg-taupe/15 px-3.5 py-2.5 text-sm text-obsidian/75">
                   Mengetik…
                 </div>
               </div>
             )}
           </div>
 
+          {/* Input */}
           <form
-            className="flex gap-2 border-t border-taupe/30 p-3"
+            className="flex shrink-0 gap-2 border-t border-obsidian/15 p-3"
             onSubmit={(e) => {
               e.preventDefault();
               send(input);
@@ -171,7 +194,7 @@ export default function ChatWidget() {
               placeholder="Tanya produk, ukuran, stok…"
               maxLength={500}
               aria-label="Pesan untuk asisten"
-              className="min-w-0 flex-1 rounded-lg border border-taupe/50 bg-bone px-3 py-2 text-sm focus-visible:outline-lime"
+              className="min-w-0 flex-1 rounded-lg border border-obsidian/20 bg-bone px-3 py-2 text-sm focus-visible:outline-lime"
             />
             <button
               type="submit"

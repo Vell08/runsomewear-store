@@ -35,3 +35,15 @@ body {
   outline: 3px solid var(--color-lime);
   outline-offset: 2px;
 }
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-taupe) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-taupe);
+  border-radius: 3px;
+}
