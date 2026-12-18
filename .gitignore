@@ -47,3 +47,4 @@ next-env.d.ts
 shot-*.png
 shots/
 shots*.png
+server.log
