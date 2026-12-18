@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import type { Product, SizeGuide } from "@/lib/catalog";
 import { formatIDR } from "@/lib/format";
-import { buildWhatsAppOrder } from "@/lib/sizes";
+import { buildOrderSummary } from "@/lib/sizes";
 
 export default function ProductDetail({
   product,
@@ -23,8 +23,9 @@ export default function ProductDetail({
   const selectedStock = size ? stock(size) : null;
   const canOrder = size !== null && selectedStock !== null && selectedStock >= qty;
   const order = canOrder
-    ? buildWhatsAppOrder([{ productId: product.id, color: color.name, size, qty }])
+    ? buildOrderSummary([{ productId: product.id, color: color.name, size, qty }])
     : null;
+  const waUrl = order?.channels.find((c) => c.id === "whatsapp")?.url;
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -157,9 +158,9 @@ export default function ProductDetail({
 
         {/* Actions */}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          {order ? (
+          {waUrl ? (
             <a
-              href={order.url}
+              href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 rounded-lg bg-obsidian px-6 py-3.5 text-center text-sm font-bold text-bone transition-colors hover:bg-olive focus-visible:outline-lime"

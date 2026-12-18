@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { demoReply } from "@/lib/demo-assistant";
 import { llmConfigured, complete, type ToolDef, type ChatMessage } from "@/lib/llm";
-import { toolSearchProducts, toolGetProduct, toolRecommendSize, toolBuildWhatsAppOrder } from "@/lib/tools";
+import { toolSearchProducts, toolGetProduct, toolRecommendSize, toolBuildOrderSummary } from "@/lib/tools";
 import { getProduct } from "@/lib/catalog";
 import { addProductFacts, addSizeFacts, emptyFacts, safeReply, verifyAnswer } from "@/lib/guardrail";
 import { emitEvent } from "@/lib/events";
@@ -65,8 +65,8 @@ const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: "buildWhatsAppOrder",
-    description: "Susun pesan pemesanan WhatsApp dari item yang dipilih.",
+    name: "buildOrderSummary",
+    description: "Susun ringkasan pesanan dari item yang dipilih + daftar channel checkout (WhatsApp, Shopee, Tokopedia, TikTok Shop).",
     parameters: {
       type: "object",
       properties: {
@@ -94,7 +94,7 @@ Aturan wajib:
 - JANGAN PERNAH menebak harga, ukuran, stok, atau nama produk. Semua fakta harus dari hasil tool. Jika tool tidak memberi data, katakan tidak tahu.
 - Untuk rekomendasi ukuran, SELALU panggil tool recommendSize dengan tinggi (cm), berat (kg), dan fit (fitted/regular/relaxed).
 - Untuk cek stok/harga/detail, panggil getProduct atau searchProducts.
-- Untuk pemesanan, rangkum item lalu panggil buildWhatsAppOrder dan arahkan user menekan tombol WhatsApp.
+- Untuk pemesanan, rangkum item lalu panggil buildOrderSummary. Tool itu mengembalikan ringkasan pesan dan 4 channel checkout: WhatsApp, Shopee, Tokopedia, TikTok Shop. Jelaskan bahwa user bisa pilih salah satu channel lewat tombol yang muncul.
 - Topik di luar belanja (politik, berita, resep, dll) tolak dengan sopan.`;
 
 function runTool(name: string, args: Record<string, unknown>, facts: ReturnType<typeof emptyFacts>) {
@@ -121,8 +121,8 @@ function runTool(name: string, args: Record<string, unknown>, facts: ReturnType<
       }
       return rec;
     }
-    case "buildWhatsAppOrder": {
-      const order = toolBuildWhatsAppOrder(args.items as OrderItem[]);
+    case "buildOrderSummary": {
+      const order = toolBuildOrderSummary(args.items as OrderItem[]);
       for (const item of (args.items as OrderItem[]) ?? []) {
         const p = getProduct(item.productId);
         if (p) addProductFacts(facts, p);
@@ -173,7 +173,7 @@ export async function POST(req: NextRequest) {
     if (!check.ok) {
       console.warn("[rws:guardrail] demo mismatch", JSON.stringify(check.mismatches));
     }
-    return NextResponse.json({ reply: result.text, demo: true, orderUrl: result.orderUrl ?? null });
+    return NextResponse.json({ reply: result.text, demo: true, order: result.order ?? null });
   }
 
   // ---- LLM mode with tools ----
@@ -191,6 +191,7 @@ export async function POST(req: NextRequest) {
     ];
 
     let finalText = "";
+    let lastOrder: unknown = null;
     for (let i = 0; i < 4; i++) {
       const res = await complete({ messages, tools: TOOLS });
       if (!res.toolCalls.length) {
@@ -200,6 +201,9 @@ export async function POST(req: NextRequest) {
       messages.push({ role: "assistant", content: res.content });
       for (const call of res.toolCalls) {
         const output = runTool(call.name, call.arguments, facts);
+        if (call.name === "buildOrderSummary" && output && typeof output === "object" && "channels" in output) {
+          lastOrder = output;
+        }
         messages.push({
           role: "tool",
           tool_call_id: call.id,
@@ -218,10 +222,10 @@ export async function POST(req: NextRequest) {
       console.warn("[rws:guardrail] mismatch", JSON.stringify(check.mismatches));
       finalText = safeReply(facts);
     }
-    return NextResponse.json({ reply: finalText, demo: false });
+    return NextResponse.json({ reply: finalText, demo: false, order: lastOrder });
   } catch (err) {
     console.error("[rws:chat] LLM error, falling back to demo:", err);
     const result = demoReply({ message: lastUser.content, productId: body.productId, cart: body.cart });
-    return NextResponse.json({ reply: result.text, demo: true });
+    return NextResponse.json({ reply: result.text, demo: true, order: result.order ?? null });
   }
 }

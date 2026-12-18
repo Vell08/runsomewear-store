@@ -2,8 +2,8 @@ import { getColor, getProduct, getProducts, searchProducts, stockFor } from "./c
 import type { Product } from "./catalog";
 import { recommendSize } from "./sizes";
 import { formatIDR } from "./format";
-import { buildWhatsAppOrder } from "./sizes";
-import type { OrderItem } from "./sizes";
+import { buildOrderSummary } from "./sizes";
+import type { OrderItem, CheckoutChannel } from "./sizes";
 import type { StoreEventPayload } from "./events";
 
 export type DemoResult = {
@@ -12,7 +12,7 @@ export type DemoResult = {
   sizes: string[];
   stockValues: number[];
   events: StoreEventPayload[];
-  orderUrl?: string;
+  order?: { message: string; channels: CheckoutChannel[] };
 };
 
 const PRODUCT_KEYWORDS: [RegExp, string][] = [
@@ -302,7 +302,7 @@ export function demoReply(input: {
         events,
       };
     }
-    const order = buildWhatsAppOrder(items);
+    const order = buildOrderSummary(items);
     if (!order) {
       const bad = items
         .map((i) => {
@@ -321,12 +321,12 @@ export function demoReply(input: {
     const products = items.map((i) => getProduct(i.productId)).filter(Boolean) as Product[];
     const facts = collectFacts(products);
     return {
-      text: `Oke, ini draft pesanannya:\n\n${order.message}\n\nTekan tombol di bawah untuk kirim via WhatsApp ya.`,
+      text: `Oke, ini draft pesanannya:\n\n${order.message}\n\nPilih channel checkout di bawah ya: WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`,
       products,
       sizes: facts.sizes,
       stockValues: facts.stockValues,
       events,
-      orderUrl: order.url,
+      order: { message: order.message, channels: order.channels },
     };
   }
 

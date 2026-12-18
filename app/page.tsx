@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCatalog, getCategories } from "@/lib/catalog";
 import { formatIDR } from "@/lib/format";
 import ProductCard from "@/components/product-card";
+import AskAssistantButton from "@/components/ask-assistant-button";
 
 export default function HomePage() {
   const { products } = getCatalog();
@@ -30,8 +31,7 @@ export default function HomePage() {
               Set the <span className="text-lime">Race.</span>
             </h1>
             <p className="mt-5 max-w-md text-base text-bone/80">
-              RUNsomeWEAR merancang pakaian untuk orang yang lari konsisten — ringan untuk
-              training, cukup bold untuk harimu di luar lintasan.
+              Untuk kamu yang lari rutin: ringan saat training, tetap stylish di jalan.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
@@ -107,17 +107,15 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2">
           <div>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Dibuat untuk lari, dipakai di mana pun.
+              Kami meretas rasa malasmu.
             </h2>
             <p className="mt-4 text-bone">
-              RUNsomeWEAR adalah brand UMKM yang percaya performance gear tidak harus
-              terlihat teknis. Setiap piece didesain untuk training harian — dari jalan
-              pagi di kota sampai long run di weekend.
+              Gear lari yang tidak terlihat terlalu teknis, tapi siap dipakai tiap hari,
+              dari easy run pagi sampai long run akhir pekan.
             </p>
             <p className="mt-3 text-bone">
-              Nama-nama produk kami mengambil inspirasi dari dunia keamanan siber:
-              Payload, Decrypt, Firewall, Rootkit — karena data dan mileage sama-sama
-              perlu dilindungi.
+              Setiap produk dinamai dari dunia keamanan siber. Kami jaga mileage-mu
+              seperti data.
             </p>
           </div>
           <div className="grid grid-cols-3 gap-3">
@@ -144,15 +142,18 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
         <h2 className="text-3xl font-extrabold tracking-tight">Siap untuk run berikutnya?</h2>
         <p className="mx-auto mt-3 max-w-md text-obsidian/70">
-          Pesan langsung lewat WhatsApp — asisten kami siap bantu pilih ukuran dan rangkai
-          pesananmu.
+          Tanya asisten kami soal ukuran dan produk, lalu checkout di tempat favoritmu:
+          WhatsApp, Shopee, Tokopedia, atau TikTok Shop.
         </p>
-        <Link
-          href="/shop"
-          className="mt-6 inline-block rounded-lg bg-obsidian px-8 py-3.5 text-sm font-bold text-bone transition-colors hover:bg-olive focus-visible:outline-lime"
-        >
-          Mulai belanja
-        </Link>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <AskAssistantButton />
+          <Link
+            href="/shop"
+            className="inline-block rounded-lg border-2 border-obsidian px-8 py-3.5 text-sm font-bold transition-colors hover:bg-obsidian hover:text-bone focus-visible:outline-lime"
+          >
+            Mulai belanja
+          </Link>
+        </div>
       </section>
     </div>
   );

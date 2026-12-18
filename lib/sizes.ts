@@ -94,9 +94,36 @@ export function recommendSize(input: {
 
 export type OrderItem = { productId: string; color: string; size: string; qty: number };
 
-export function buildWhatsAppOrder(items: OrderItem[]): {
-  message: string;
+export type CheckoutChannel = {
+  id: "whatsapp" | "shopee" | "tokopedia" | "tiktokshop";
+  label: string;
   url: string;
+};
+
+function marketplaceUrl(envValue: string | undefined): string {
+  return envValue && envValue.trim() ? envValue : "/toko-demo";
+}
+
+export function checkoutChannels(whatsappUrl: string): CheckoutChannel[] {
+  return [
+    { id: "whatsapp", label: "WhatsApp", url: whatsappUrl },
+    { id: "shopee", label: "Shopee", url: marketplaceUrl(process.env.NEXT_PUBLIC_SHOPEE_URL) },
+    {
+      id: "tokopedia",
+      label: "Tokopedia",
+      url: marketplaceUrl(process.env.NEXT_PUBLIC_TOKOPEDIA_URL),
+    },
+    {
+      id: "tiktokshop",
+      label: "TikTok Shop",
+      url: marketplaceUrl(process.env.NEXT_PUBLIC_TIKTOKSHOP_URL),
+    },
+  ];
+}
+
+export function buildOrderSummary(items: OrderItem[]): {
+  message: string;
+  channels: CheckoutChannel[];
 } | null {
   const lines: string[] = [];
   let total = 0;
@@ -121,8 +148,6 @@ export function buildWhatsAppOrder(items: OrderItem[]): {
     "Terima kasih!",
   ].join("\n");
   const number = process.env.NEXT_PUBLIC_WA_NUMBER || "6281234567899";
-  return {
-    message,
-    url: `https://wa.me/${number}?text=${encodeURIComponent(message)}`,
-  };
+  const whatsappUrl = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  return { message, channels: checkoutChannels(whatsappUrl) };
 }

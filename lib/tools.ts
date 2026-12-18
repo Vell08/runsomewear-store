@@ -1,6 +1,6 @@
 import { getProduct, searchProducts, stockFor } from "./catalog";
 import type { Product } from "./catalog";
-import { recommendSize, buildWhatsAppOrder } from "./sizes";
+import { recommendSize, buildOrderSummary } from "./sizes";
 import type { OrderItem } from "./sizes";
 import { formatIDR } from "./format";
 
@@ -56,8 +56,8 @@ export function toolRecommendSize(input: {
   return result;
 }
 
-export function toolBuildWhatsAppOrder(items: OrderItem[]) {
-  return buildWhatsAppOrder(items);
+export function toolBuildOrderSummary(items: OrderItem[]) {
+  return buildOrderSummary(items);
 }
 
 export function toolStock(productId: string, color: string, size: string): number {

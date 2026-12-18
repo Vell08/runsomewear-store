@@ -2,23 +2,36 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Msg = { role: "user" | "assistant"; text: string; orderUrl?: string | null };
+type Channel = { id: string; label: string; url: string };
+type OrderPayload = { message: string; channels: Channel[] };
+type Msg = {
+  role: "user" | "assistant";
+  text: string;
+  order?: OrderPayload | null;
+};
 
 const WELCOME: Msg = {
   role: "assistant",
-  text: "Halo! Aku asisten belanja RUNsomeWEAR. Aku bisa bantu cari ukuran, rekomendasi produk, cek stok & harga, atau merangkai pesananmu lewat WhatsApp.",
+  text: "Halo! Aku asisten belanja RUNsomeWEAR. Aku bisa bantu cari ukuran, rekomendasi produk, cek stok & harga, atau merangkai pesananmu.",
 };
 
-function WaButton({ url }: { url: string }) {
+function ChannelButtons({ order }: { order: OrderPayload }) {
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-2 inline-block rounded-lg bg-[#25D366] px-4 py-2 text-xs font-bold text-obsidian"
-    >
-      Kirim via WhatsApp →
-    </a>
+    <div className="mt-2 grid grid-cols-2 gap-2">
+      {order.channels.map((c) => {
+        const external = c.url.startsWith("http");
+        return (
+          <a
+            key={c.id}
+            href={c.url}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="rounded-lg border border-obsidian bg-bone px-3 py-2 text-center text-xs font-bold text-obsidian transition-colors hover:bg-obsidian hover:text-bone focus-visible:outline-lime"
+          >
+            {c.label}
+          </a>
+        );
+      })}
+    </div>
   );
 }
 
@@ -59,10 +72,8 @@ export default function ChatWidget() {
         });
         const data = await res.json();
         const reply = data.reply ?? "Maaf, ada gangguan. Coba lagi ya.";
-        const orderUrl =
-          data.orderUrl ??
-          (reply.match(/https:\/\/wa\.me\/[^\s)]+/)?.[0] ?? null);
-        setMessages((m) => [...m, { role: "assistant", text: reply, orderUrl }]);
+        const order = (data.order as OrderPayload | null) ?? null;
+        setMessages((m) => [...m, { role: "assistant", text: reply, order }]);
       } catch {
         setMessages((m) => [
           ...m,
@@ -77,7 +88,8 @@ export default function ChatWidget() {
 
   useEffect(() => {
     const onAsk = (e: Event) => {
-      const detail = (e as CustomEvent<{ productId?: string; prompt?: string }>).detail;
+      const detail =
+        (e as CustomEvent<{ productId?: string; prompt?: string }>).detail ?? {};
       setProductId(detail.productId);
       setOpen(true);
       if (detail.prompt) send(detail.prompt, detail.productId);
@@ -132,7 +144,7 @@ export default function ChatWidget() {
                   }`}
                 >
                   {m.text}
-                  {m.orderUrl && <WaButton url={m.orderUrl} />}
+                  {m.order && <ChannelButtons order={m.order} />}
                 </div>
               </div>
             ))}
