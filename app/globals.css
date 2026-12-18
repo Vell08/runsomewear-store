@@ -66,12 +66,9 @@ body {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-  }
+  /* Marquee keeps auto-scrolling, just slower (~80s per cycle). */
   .marquee-track {
-    animation: none;
-    transform: none;
-    width: max-content;
+    animation-duration: 80s !important;
+    animation-iteration-count: infinite !important;
   }
 }
