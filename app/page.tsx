@@ -59,7 +59,6 @@ const OPENING_TEXT = [
 export default function HomePage() {
   const { products } = getCatalog();
   const categories = getCategories();
-  const featured = getProduct("rootkit-hoodie") ?? products[0];
 
   const chapters: ChapterData[] = CHAPTER_DEFS.map((c) => ({
     time: c.time,
@@ -122,12 +121,7 @@ export default function HomePage() {
               >
                 Lihat koleksi
               </Link>
-              <Link
-                href={`/product/${featured.id}`}
-                className="rounded-lg border-2 border-bone px-6 py-3 text-sm font-bold text-bone transition-colors hover:bg-bone hover:text-obsidian focus-visible:outline-lime"
-              >
-                Featured: {featured.name}
-              </Link>
+              <AskAssistantButton />
             </div>
             <TypedText
               text="> booting RUNsomeWEAR_"
@@ -137,15 +131,17 @@ export default function HomePage() {
           </div>
           <Link
             href="/shop"
-            className="group relative block aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl bg-bone"
+            className="group relative block aspect-[4/5] w-full max-w-md justify-self-center overflow-hidden rounded-2xl bg-bone lg:justify-self-end"
           >
             <Image
               src="/hero/hero-runner.webp"
-              alt="Pelari memakai Patch Cap, Firewall Jacket olive, Payload Tee, Decrypt Shorts, Ping Socks, dan membawa Cache Bag"
+              alt="Pelari berlari memakai Patch Cap, Firewall Jacket olive, Payload Tee, Decrypt Shorts, Ping Socks, dan membawa Cache Bag"
               width={1120}
               height={1400}
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
+              preload
+              fetchPriority="high"
+              loading="eager"
+              sizes="(max-width: 1024px) 100vw, 28rem"
               className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
             <span className="absolute bottom-4 left-4 rounded-full bg-lime px-3 py-1 text-xs font-bold text-obsidian">
