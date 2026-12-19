@@ -21,4 +21,4 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - `data/catalog.json` is the single source of truth for product facts; all reads go through `lib/catalog.ts`.
 - Assistant runs in demo mode without `LLM_API_KEY`; LLM path uses tools in `lib/tools.ts` and is guarded by `lib/guardrail.ts`.
 - Guardrail test: `npx tsx tests/guardrail.test.ts`.
-- Catalog JSON was augmented post-handoff with `stock` per color/size, `material`, `care`, and `size_guide` (the source asset lacked them); the required out-of-stock combos are encoded there.
+- `data/catalog.json` is a verbatim copy of the approved source (`catalog_approved_id.json`); `tests/catalog-drift.test.ts` fails on any drift. Do not edit product facts by hand.
