@@ -29,14 +29,14 @@ export const metadata: Metadata = {
     title: "RUNsomeWEAR — Streetwear untuk yang lari",
     description:
       "Kaos lari, celana pendek, windbreaker, hoodie, dan aksesori streetwear. Checkout via WhatsApp, Shopee, Tokopedia, atau TikTok Shop.",
-    images: [`${siteUrl}/brand/lockup-light.png`],
+    images: [`${siteUrl}/hero/hero-runner.webp`],
   },
   twitter: {
     card: "summary_large_image",
     title: "RUNsomeWEAR — Streetwear untuk yang lari",
     description:
       "Kaos lari, celana pendek, windbreaker, hoodie, dan aksesori streetwear. Checkout via WhatsApp, Shopee, Tokopedia, atau TikTok Shop.",
-    images: [`${siteUrl}/brand/lockup-light.png`],
+    images: [`${siteUrl}/hero/hero-runner.webp`],
   },
 };
 

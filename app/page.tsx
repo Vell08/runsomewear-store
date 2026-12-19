@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getCatalog, getCategories, getProduct } from "@/lib/catalog";
-import { formatIDR } from "@/lib/format";
 import { recommendSize, checkoutChannels } from "@/lib/sizes";
 import { waUrl } from "@/lib/whatsapp";
 import ProductCard from "@/components/product-card";
@@ -61,7 +60,6 @@ export default function HomePage() {
   const { products } = getCatalog();
   const categories = getCategories();
   const featured = getProduct("rootkit-hoodie") ?? products[0];
-  const featuredColor = featured.colors[0];
 
   const chapters: ChapterData[] = CHAPTER_DEFS.map((c) => ({
     time: c.time,
@@ -138,19 +136,20 @@ export default function HomePage() {
             />
           </div>
           <Link
-            href={`/product/${featured.id}`}
-            className="group relative block aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl bg-bone p-6"
+            href="/shop"
+            className="group relative block aspect-[3/4] max-h-[480px] w-full overflow-hidden rounded-2xl bg-bone"
           >
             <Image
-              src={`/${featuredColor.image}`}
-              alt={`${featured.name} warna ${featuredColor.name}`}
-              fill
+              src="/hero/hero-runner.webp"
+              alt="Pelari memakai Patch Cap, Firewall Jacket olive, Payload Tee, Decrypt Shorts, Ping Socks, dan membawa Cache Bag"
+              width={1120}
+              height={1400}
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain transition-transform duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             />
             <span className="absolute bottom-4 left-4 rounded-full bg-lime px-3 py-1 text-xs font-bold text-obsidian">
-              {featured.name} · {formatIDR(featured.price_idr)}
+              Satu set lengkap
             </span>
           </Link>
         </div>
