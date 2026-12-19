@@ -55,3 +55,10 @@ playwright-report/
 *.png
 !app/*.png
 !public/**/*.png
+
+# local agent notes & helper scripts
+AGENTS.md
+scripts/record-demo.mjs
+scripts/shot-hero.mjs
+scripts/check-chat-prod.mjs
+scripts/verify-*.mjs
