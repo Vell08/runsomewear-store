@@ -160,8 +160,8 @@ export default function HomePage() {
       </section>
 
       {/* 2. Opening — one left-aligned terminal block, centered */}
-      <section className="flex min-h-[70vh] items-center justify-center bg-obsidian px-4">
-        <div className="w-full max-w-xl rounded-xl border border-taupe/20 bg-obsidian/60 p-6 text-left font-mono text-base sm:text-lg">
+      <section className="flex min-h-[60vh] items-center justify-center bg-obsidian px-4">
+        <div className="w-full max-w-xl rounded-xl border border-taupe/20 bg-obsidian/60 p-6 text-left font-mono text-base text-bone sm:text-lg">
           <TypedOnView
             text={OPENING_TEXT}
             charDelay={40}

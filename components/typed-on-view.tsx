@@ -28,7 +28,7 @@ export default function TypedOnView({
           io.disconnect();
         }
       },
-      { threshold: 0.4 },
+      { threshold: 0.3 },
     );
     io.observe(el);
     return () => io.disconnect();

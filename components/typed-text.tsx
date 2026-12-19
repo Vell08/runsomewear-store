@@ -86,13 +86,13 @@ export default function TypedText({
               </span>
             );
           })}
+          {cursor && li === lines.length - 1 && effectivePhase !== "idle" && (
+            <span className="term-cursor" aria-hidden>
+              ▌
+            </span>
+          )}
         </span>
       ))}
-      {cursor && effectivePhase !== "idle" && (
-        <span className="term-cursor" aria-hidden>
-          ▌
-        </span>
-      )}
     </span>
   );
 }
