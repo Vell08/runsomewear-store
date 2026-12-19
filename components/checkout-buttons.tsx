@@ -56,16 +56,23 @@ export function ProductCheckoutButtons({
   disabled,
   primaryLabel,
   hint,
+  onDark = false,
 }: {
   channels: CheckoutChannel[];
   disabled: boolean;
   primaryLabel: string;
   hint?: string;
+  /** Lime primary CTA for dark (obsidian) backgrounds. */
+  onDark?: boolean;
 }) {
   const wa = channels.find((c) => c.id === "whatsapp");
   const marketplaces = channels.filter((c) => c.id !== "whatsapp");
-  const disabledCls =
-    "w-full cursor-not-allowed rounded-lg border border-obsidian/30 bg-taupe/30 px-6 py-3.5 text-sm font-bold text-obsidian/50";
+  const disabledCls = onDark
+    ? "w-full cursor-not-allowed rounded-lg border border-bone/30 bg-bone/10 px-6 py-3.5 text-sm font-bold text-bone/50"
+    : "w-full cursor-not-allowed rounded-lg border border-obsidian/30 bg-taupe/30 px-6 py-3.5 text-sm font-bold text-obsidian/50";
+  const primaryCls = onDark
+    ? "block w-full rounded-lg bg-lime px-6 py-3.5 text-center text-sm font-bold text-obsidian transition-colors hover:bg-bone focus-visible:outline-lime"
+    : "block w-full rounded-lg bg-obsidian px-6 py-3.5 text-center text-sm font-bold text-bone transition-colors hover:bg-olive focus-visible:outline-lime";
 
   return (
     <div>
@@ -74,10 +81,7 @@ export function ProductCheckoutButtons({
           {primaryLabel}
         </button>
       ) : wa ? (
-        <ChannelAnchor
-          channel={wa}
-          className="block w-full rounded-lg bg-obsidian px-6 py-3.5 text-center text-sm font-bold text-bone transition-colors hover:bg-olive focus-visible:outline-lime"
-        >
+        <ChannelAnchor channel={wa} className={primaryCls}>
           {primaryLabel}
         </ChannelAnchor>
       ) : null}
@@ -96,7 +100,11 @@ export function ProductCheckoutButtons({
         )}
       </div>
 
-      {disabled && hint && <p className="mt-2 text-xs text-obsidian/60">{hint}</p>}
+      {disabled && hint && (
+        <p className={`mt-2 text-xs ${onDark ? "text-bone/60" : "text-obsidian/60"}`}>
+          {hint}
+        </p>
+      )}
     </div>
   );
 }

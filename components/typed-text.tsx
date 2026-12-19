@@ -12,17 +12,21 @@ type Phase = "idle" | "reset" | "play" | "done";
 export default function TypedText({
   text,
   start = false,
+  forceDone = false,
   charDelay = 35,
   className = "",
   cursor = true,
 }: {
   text: string;
   start?: boolean;
+  /** Show the full line immediately (e.g. user scrolled past mid-typing). */
+  forceDone?: boolean;
   charDelay?: number;
   className?: string;
   cursor?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const effectivePhase: Phase = forceDone ? "done" : phase;
   const startedRef = useRef(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -66,9 +70,9 @@ export default function TypedText({
           {line.split("").map((ch, ci) => {
             const i = charIndex++;
             const style =
-              phase === "reset"
+              effectivePhase === "reset"
                 ? { opacity: 0, transition: "none" }
-                : phase === "play"
+                : effectivePhase === "play"
                   ? {
                       opacity: 1,
                       transition: "opacity .1s ease, transform .1s ease",
@@ -84,7 +88,7 @@ export default function TypedText({
           })}
         </span>
       ))}
-      {cursor && phase !== "idle" && (
+      {cursor && effectivePhase !== "idle" && (
         <span className="term-cursor" aria-hidden>
           ▌
         </span>

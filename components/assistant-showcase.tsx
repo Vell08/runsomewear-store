@@ -50,7 +50,7 @@ export default function AssistantShowcase({
             </div>
           </div>
         )}
-        {step >= 2 && (
+        {step === 2 && (
           <div className="flex justify-start">
             <div className="rounded-2xl rounded-bl-sm bg-taupe/15 px-3.5 py-2.5 text-sm text-obsidian/60">
               <span className="inline-flex gap-1" aria-label="Mengetik">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MobileNav from "@/components/mobile-nav";
 
 const NAV = [
   { href: "/", label: "Beranda" },
@@ -19,7 +20,7 @@ export default function SiteHeader() {
         <nav aria-label="Navigasi utama">
           <ul className="flex items-center gap-5 text-sm font-medium">
             {NAV.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="hidden sm:list-item">
                 <Link
                   href={item.href}
                   className="rounded px-1 py-1 text-bone/80 transition-colors hover:text-lime focus-visible:outline-lime"
@@ -28,6 +29,9 @@ export default function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li className="sm:hidden">
+              <MobileNav />
+            </li>
             <li>
               <Link
                 href="/shop"

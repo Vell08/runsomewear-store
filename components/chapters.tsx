@@ -53,6 +53,7 @@ function Dots({
 
 export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
   const [active, setActive] = useState(0);
+  const [activated, setActivated] = useState<Set<number>>(new Set());
   const refs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
@@ -60,7 +61,14 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
       (entries) => {
         for (const e of entries) {
           if (e.isIntersecting) {
-            setActive(Number((e.target as HTMLElement).dataset.idx));
+            const idx = Number((e.target as HTMLElement).dataset.idx);
+            setActive(idx);
+            setActivated((prev) => {
+              if (prev.has(idx)) return prev;
+              const next = new Set(prev);
+              next.add(idx);
+              return next;
+            });
           }
         }
       },
@@ -74,7 +82,9 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
     refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
 
   return (
-    <section className="relative overflow-hidden">
+    // NOTE: no overflow-hidden here — it breaks position:sticky for the
+    // pinned image column. The bg layer is absolute inset-0 and needs no clip.
+    <section className="relative">
       <div
         className="absolute inset-0 transition-[background-color] duration-700"
         style={{ backgroundColor: BG_STOPS[active] }}
@@ -131,7 +141,7 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
                 ref={(el) => {
                   refs.current[i] = el;
                 }}
-                className="flex min-h-[75vh] flex-col justify-center py-10 lg:min-h-[85vh]"
+                className="flex min-h-[60vh] flex-col justify-center py-8 lg:min-h-[85vh] lg:py-10"
               >
                 {/* Mobile image row */}
                 <div className="mb-6 flex gap-3 lg:hidden">
@@ -152,15 +162,17 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
                 </div>
 
                 <Reveal>
-                  <p className="font-mono text-xs font-bold tracking-widest text-taupe">
+                  <p className="font-mono text-xs font-bold tracking-widest text-bone/60">
                     {ch.time}
                   </p>
                   <TypedText
                     text={ch.term}
                     start={active === i}
+                    forceDone={activated.has(i) && active !== i}
+                    charDelay={30}
                     className="mt-2 block font-mono text-lg text-lime sm:text-xl"
                   />
-                  <p className="mt-4 max-w-md text-base leading-relaxed text-bone/90">
+                  <p className="mt-4 max-w-md text-base leading-relaxed text-bone">
                     {ch.story}
                   </p>
                   <ul className="mt-5 space-y-1.5">

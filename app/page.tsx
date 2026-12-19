@@ -51,11 +51,11 @@ const CHAPTER_DEFS: {
   },
 ];
 
-const OPENING_LINES = [
+const OPENING_TEXT = [
   "05.29 — alarm bunyi.",
   "> sistem mendeteksi: malas",
   "> memulai pemulihan...",
-];
+].join("\n");
 
 export default function HomePage() {
   const { products } = getCatalog();
@@ -92,7 +92,7 @@ export default function HomePage() {
     .join(", ");
   const showcaseUser =
     "Tinggi 170, berat 68 kg, suka longgar, Rootkit Hoodie ukuran apa?";
-  const showcaseReply = `Rekomendasi: ${showcaseProduct.name} size ${rec.size}. Stok per warna — ${stockNote}. Mau aku buatkan ringkasan pesanannya? Nanti bisa checkout lewat WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`;
+  const showcaseReply = `${rec.reason}\n\nRekomendasi: ${showcaseProduct.name} size ${rec.size}. Stok per warna — ${stockNote}. Mau aku buatkan ringkasan pesanannya? Nanti bisa checkout lewat WhatsApp, Shopee, Tokopedia, atau TikTok Shop.`;
 
   const closingChannels = checkoutChannels(
     waUrl("Halo RUNsomeWEAR! Saya mau tanya tentang produk."),
@@ -159,17 +159,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. Opening */}
-      <section className="flex min-h-[90vh] items-center justify-center bg-obsidian px-4">
-        <div className="space-y-3 text-center font-mono text-base sm:text-lg">
-          {OPENING_LINES.map((line, i) => (
-            <TypedOnView
-              key={line}
-              text={line}
-              charDelay={45}
-              className={i === 0 ? "block text-bone/70" : "block text-lime/90"}
-            />
-          ))}
+      {/* 2. Opening — one left-aligned terminal block, centered */}
+      <section className="flex min-h-[70vh] items-center justify-center bg-obsidian px-4">
+        <div className="w-full max-w-xl rounded-xl border border-taupe/20 bg-obsidian/60 p-6 text-left font-mono text-base sm:text-lg">
+          <TypedOnView
+            text={OPENING_TEXT}
+            charDelay={40}
+            className="block"
+          />
         </div>
       </section>
 
@@ -276,7 +273,7 @@ export default function HomePage() {
       <section className="bg-obsidian px-4 py-16 text-center text-bone sm:px-6">
         <TypedOnView
           text="> akses diberikan"
-          className="font-mono text-sm text-taupe"
+          className="font-mono text-sm text-lime"
         />
         <Reveal delay={200}>
           <h2 className="mt-4 text-3xl font-extrabold tracking-tight">
@@ -291,10 +288,11 @@ export default function HomePage() {
               channels={closingChannels}
               disabled={false}
               primaryLabel="Pesan via WhatsApp"
+              onDark
             />
           </div>
           <div className="mt-4 flex justify-center">
-            <AskAssistantButton />
+            <AskAssistantButton onDark />
           </div>
         </Reveal>
       </section>
