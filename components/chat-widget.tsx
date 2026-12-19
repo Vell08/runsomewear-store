@@ -24,6 +24,7 @@ export default function ChatWidget() {
   const [productId, setProductId] = useState<string | undefined>();
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const launcherRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -67,6 +68,20 @@ export default function ChatWidget() {
     [loading, messages, productId],
   );
 
+  const close = useCallback(() => {
+    setOpen(false);
+    requestAnimationFrame(() => launcherRef.current?.focus());
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, close]);
+
   useEffect(() => {
     const onAsk = (e: Event) => {
       const detail =
@@ -84,6 +99,7 @@ export default function ChatWidget() {
       {/* Floating launcher — hidden while panel is open */}
       {!open && (
         <button
+          ref={launcherRef}
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Buka asisten belanja"
@@ -115,7 +131,7 @@ export default function ChatWidget() {
             </div>
             <button
               type="button"
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label="Tutup asisten belanja"
               className="rounded-lg px-2.5 py-1 text-sm font-bold text-bone transition-colors hover:bg-bone/10 focus-visible:outline-lime"
             >

@@ -121,7 +121,7 @@ export default function HomePage() {
               >
                 Lihat koleksi
               </Link>
-              <AskAssistantButton />
+              <AskAssistantButton onDark />
             </div>
             <TypedText
               text="> booting RUNsomeWEAR_"
@@ -131,7 +131,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/shop"
-            className="group relative block aspect-[4/5] w-full max-w-md justify-self-center overflow-hidden rounded-2xl bg-bone lg:justify-self-end"
+            className="group relative block aspect-[4/5] w-full max-w-md justify-self-center overflow-hidden bg-bone lg:justify-self-end"
           >
             <Image
               src="/hero/hero-runner.webp"
