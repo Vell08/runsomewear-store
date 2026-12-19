@@ -13,19 +13,6 @@ html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 body {
   background: var(--color-bone);
   color: var(--color-obsidian);
@@ -60,11 +47,6 @@ body {
   opacity: 1;
   transform: none;
 }
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    transition-duration: 0.2s;
-  }
-}
 
 /* Blinking terminal cursor */
 @keyframes cursor-blink {
@@ -95,14 +77,6 @@ body {
 .scroll-cue {
   animation: scroll-cue 1.8s ease-in-out infinite;
 }
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue {
-    animation-duration: 3s;
-  }
-  .term-cursor {
-    animation-duration: 2s;
-  }
-}
 
 /* Product marquee — brand story section */
 @keyframes marquee-scroll {
@@ -120,11 +94,4 @@ body {
 .marquee:hover .marquee-track,
 .marquee:active .marquee-track {
   animation-play-state: paused;
-}
-@media (prefers-reduced-motion: reduce) {
-  /* Marquee keeps auto-scrolling, just slower (~80s per cycle). */
-  .marquee-track {
-    animation-duration: 80s !important;
-    animation-iteration-count: infinite !important;
-  }
 }

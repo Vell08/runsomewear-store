@@ -7,7 +7,7 @@ type Phase = "idle" | "reset" | "play" | "done";
 /**
  * Types `text` character-by-character (~35ms/char) once `start` becomes true.
  * The full text is always in the DOM (SEO / screen readers); animation is
- * visual only. With prefers-reduced-motion the text appears instantly.
+ * visual only. Typing plays for everyone, including reduced-motion users.
  */
 export default function TypedText({
   text,
@@ -31,12 +31,11 @@ export default function TypedText({
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!start || startedRef.current) return;
     startedRef.current = true;
     let inner = 0;
     const outer = requestAnimationFrame(() => {
-      if (reduced || !text) {
+      if (!text) {
         setPhase("done");
         return;
       }
