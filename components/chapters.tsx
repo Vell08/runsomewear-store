@@ -97,14 +97,15 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
         </div>
 
         <div className="lg:grid lg:grid-cols-2 lg:gap-12">
-          {/* Sticky image column (desktop) */}
+          {/* Sticky image column (desktop) — capped to viewport height so the
+              card + dots are never cut off */}
           <div className="hidden lg:block">
-            <div className="sticky top-24 pt-16 pb-8">
-              <div className="relative aspect-[3/4]">
+            <div className="sticky top-24 flex max-h-[calc(100vh-128px)] flex-col pb-6">
+              <div className="relative mx-auto aspect-[3/4] w-[min(100%,calc((100vh-192px)*0.75))] shrink-0">
                 {chapters.map((ch, i) => (
                   <div
                     key={i}
-                    className={`absolute inset-0 flex gap-3 transition-opacity duration-700 ${
+                    className={`absolute inset-0 flex items-center justify-center gap-3 transition-opacity duration-700 ${
                       i === active ? "opacity-100" : "pointer-events-none opacity-0"
                     }`}
                     aria-hidden={i !== active}
@@ -112,7 +113,7 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
                     {ch.products.map((p) => (
                       <div
                         key={p.id}
-                        className="relative flex-1 overflow-hidden rounded-2xl bg-bone/10 p-5"
+                        className="relative h-full min-w-0 flex-1 overflow-hidden rounded-2xl bg-bone/10 p-5"
                       >
                         <Image
                           src={`/${p.image}`}
@@ -126,7 +127,7 @@ export default function Chapters({ chapters }: { chapters: ChapterData[] }) {
                   </div>
                 ))}
               </div>
-              <div className="mt-6">
+              <div className="mt-4 shrink-0">
                 <Dots count={chapters.length} active={active} onSelect={scrollTo} />
               </div>
             </div>
